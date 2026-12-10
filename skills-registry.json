@@ -204,7 +204,7 @@
     {
       "name": "fluig-code-review-partner-layout",
       "description": "Revisa, somente em leitura, os layouts WCM (application.type=layout) de uma solução de Parceiro destinada à Store do TOTVS Fluig e grava um único relatório pre-review-layout-AAAA-MM-DD.md com inventário de escopo, Tracker de Cobertura e achados por severidade. Confere application.info, a estrutura de layout.ftl, CSS, i18n, descritores web, recursos externos e regras exclusivas de Parceiro; consolida as validações genéricas sem duplicar achados. Não revisa widgets, datasets, REST, formulários ou a estrutura Maven completa. Use antes do App Review/submissão à Store.",
-      "argument-hint": "caminho raiz do componente Maven e persona Parceiro já classificada pelo orquestrador",
+      "argument-hint": "caminho raiz do componente Maven, com o escopo desejado",
       "category": "parceiros",
       "path": "skills/fluig-code-review-partner-layout",
       "files": [
@@ -213,7 +213,7 @@
     },
     {
       "name": "fluig-code-review-partner-form",
-      "description": "Revisa, em modo somente leitura, um formulário de uma solução Parceiro Fluig destinada à Store do TOTVS Fluig e produz um relatório pre-review-form-<nome-formulario>-AAAA-MM-DD.md por formulário. Cobre o HTML, eventos, arquivos de locale e recursos diretamente vinculados, consolidando os achados das revisões base com o delta exclusivo de Parceiro sem duplicação. Não revisa a estrutura Maven/EAR, widgets, layouts, datasets autônomos ou REST. Use antes do App Review/submissão à Store.",
+      "description": "Revisa, em modo somente leitura, um formulário de uma solução de Parceiro destinada à Store do TOTVS Fluig e produz um relatório pre-review-form-<nome-formulario>-AAAA-MM-DD.md por formulário. Cobre o HTML, eventos, arquivos de locale e recursos diretamente vinculados, consolidando os achados das revisões base com o delta exclusivo de Parceiro sem duplicação. Não revisa a estrutura Maven/EAR, widgets, layouts, datasets autônomos ou REST. Exclusiva da persona Parceiro (Store). Use antes do App Review/submissão à Store, quando o desenvolvedor pedir auditoria de formulário sem reescrever o código.",
       "argument-hint": "caminho do formulário ou da raiz do componente Parceiro, com o escopo desejado",
       "category": "parceiros",
       "path": "skills/fluig-code-review-partner-form",
@@ -243,7 +243,7 @@
     },
     {
       "name": "fluig-code-review-partner-process",
-      "description": "Revise, em modo somente leitura, os códigos e scripts diretamente vinculados a processos de uma solução Parceiro para a Store do TOTVS Fluig e produza um relatório de pré-review por processo, sem avaliar BPM ou fluxos.",
+      "description": "Revisa, em modo somente leitura, os códigos e scripts diretamente vinculados a processos de uma solução de Parceiro destinada à Store do TOTVS Fluig e grava um relatório pre-review-process-<process-code>-AAAA-MM-DD.md por processo. Cobre eventos server-side, Atividades de Serviço, runtime Rhino/ES5, integrações, segurança, parametrização e uso de APIs públicas oficiais, sem avaliar BPM, diagrama BPMN, modelagem, etapas, transições, workflow ou desenho de processo. Não revisa widgets, layouts, formulários, datasets autônomos, REST, descritores ou a estrutura Maven/EAR. Exclusiva da persona Parceiro (Store). Use antes do App Review/submissão à Store, quando o desenvolvedor pedir auditoria dos scripts de processo sem reescrever o código.",
       "argument-hint": "caminho do processo ou da raiz da solução Parceiro, com o escopo desejado",
       "category": "parceiros",
       "path": "skills/fluig-code-review-partner-process",

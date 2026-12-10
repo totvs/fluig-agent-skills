@@ -8,6 +8,27 @@ argument-hint: caminho do módulo REST ou da raiz do componente Parceiro, com o 
 
 Esta skill não duplica regras técnicas; a fonte de verdade está em [`../../context/`](../../context/).
 
+## Passo 0 — Estrutura e Persona
+
+Antes de revisar, identifique a **estrutura do projeto** seguindo
+[Detecção de estrutura do projeto](../../context/architecture.md#detecção-de-estrutura-do-projeto)
+e emita `Estrutura: <Studio|Maven|Híbrida> (motivo)`. A estrutura **não** define a
+persona.
+
+Em seguida, classifique a persona pela cascata de
+[persona-routing.md](../../context/persona-routing.md): conversa > marcador de
+arquivo > marcador técnico de Store (`component.xml` ou API de slot) > estrutura
+do projeto > pergunta. Emita `Persona: <Parceiro|Consultor> (motivo)` antes de
+continuar. Quando acionada por uma orquestração que já classificou a persona, use
+a persona recebida e não a reclassifique.
+
+- **Parceiro:** prossiga com o procedimento abaixo.
+- **Consultor:** esta skill **não se aplica** — ela é exclusiva da camada REST de
+  soluções destinadas à Store. Responda **"não se aplica"**, informe que as regras
+  genéricas estão em [backend-java-maven.md](../../context/backend-java-maven.md)
+  e **não grave relatório**.
+- **Ambíguo:** pare e pergunte antes de continuar.
+
 ## Objetivo
 
 Revisar a fronteira REST JAX-RS de uma solução de Parceiro, sem alterar o
@@ -25,8 +46,8 @@ e parecer preparatório para o App Review.
 | Parâmetro | Obrigatoriedade | Descrição |
 |---|---|---|
 | Caminho alvo | Sim | Diretório do módulo REST ou raiz do componente Parceiro. |
-| Destino da entrega | Sim | Evidência de publicação na Store ou persona Parceiro já classificada. |
-| Tipo de solução no App Review | Sim | Categoria usada para aplicar a classificação pertinente da Store. |
+| Persona | Não | Persona já classificada pela orquestração; se ausente, classificar no Passo 0. |
+| Tipo de solução no App Review | Não | Flows / Aplicativo / Runner, quando disponível, para ajustar a classificação pertinente da Store. |
 | Escopo | Não | Módulo ou conjunto de endpoints REST a revisar. |
 | Contexto de publicação | Não | Versão-alvo, histórico de publicação e evidências aplicáveis. |
 | Resultados de revisões relacionadas | Não | Achados já produzidos para os mesmos arquivos ou contratos. |
@@ -56,7 +77,7 @@ Tracker de Cobertura, o contrato de achado e o parecer final definidos em
 - Restrinja a revisão à fronteira REST e aos recursos diretamente vinculados.
 - Exija leitura integral do escopo e registre a cobertura antes do parecer.
 - Verifique JAX-RS, autenticação, autorização, tenant, contratos HTTP, erros, logs, i18n e dependências.
-- Aplique o delta da Store conforme o tipo de solução informado.
+- Aplique o delta da Store conforme o tipo de solução, quando informado; sem esse dado, aplique as regras independentes da categoria e registre a limitação.
 - Use somente APIs e recursos públicos oficiais documentados no contexto.
 - Aplique exceções, calibre severidades e deduplique achados pela evidência real.
 - Não presuma conformidade de módulos `service`, `entity` ou de outros artefatos não lidos.
@@ -68,16 +89,17 @@ severidades, exceções transversais e regras do relatório estão em
 
 ## Política de Fallback
 
-Se faltarem caminho, destino da entrega ou tipo de solução, pare e solicite a
-entrada ausente. Para persona diferente de Parceiro, caminho inválido, ausência
-de endpoint REST, cobertura incompleta, evidência fora do escopo, ambiguidade ou
-regra não documentada, aplique exatamente a conduta de
+Se faltar o caminho, pare e solicite essa entrada. O tipo de solução é opcional:
+quando não for informado, prossiga com as regras independentes da categoria,
+registre a limitação e não invente o tipo. Para persona diferente de Parceiro,
+caminho inválido, ausência de endpoint REST, cobertura incompleta, evidência fora
+do escopo, ambiguidade ou regra não documentada, aplique exatamente a conduta de
 [partner-rest-review-rules.md](../../context/partner-rest-review-rules.md). Não
 invente API, assinatura, estrutura, exceção, severidade ou achado.
 
 ## Procedimento
 
-1. Confirmar a persona Parceiro, o destino Store e o tipo de solução no App Review.
+1. Executar o Passo 0; registrar o tipo de solução quando informado.
 2. Validar o caminho e delimitar os módulos e endpoints REST do escopo.
 3. Inventariar os recursos diretamente vinculados e ler cada arquivo integralmente.
 4. Registrar o Tracker de Cobertura e sinalizar qualquer leitura incompleta.
@@ -99,7 +121,8 @@ referência de uma fronteira JAX-RS. O exemplo não substitui as regras de conte
 
 ## Checklist de Validação
 
-- [ ] A persona é Parceiro, o destino é a Store e o tipo de solução foi informado.
+- [ ] Estrutura e persona classificadas (Passo 0); persona herdada não foi reclassificada; se Consultor, a skill respondeu "não se aplica" e não gravou relatório.
+- [ ] O tipo de solução foi registrado quando informado; sua ausência não interrompeu a revisão nem gerou categoria inventada.
 - [ ] O escopo contém somente a camada REST e seus recursos diretamente vinculados.
 - [ ] O inventário e o Tracker comprovam leitura integral dos arquivos aplicáveis.
 - [ ] JAX-RS, autenticação, autorização, tenant, respostas, i18n, logs e dependências foram verificados.

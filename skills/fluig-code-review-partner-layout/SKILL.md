@@ -1,13 +1,34 @@
 ---
 name: fluig-code-review-partner-layout
 description: Revisa, somente em leitura, os layouts WCM (application.type=layout) de uma solução de Parceiro destinada à Store do TOTVS Fluig e grava um único relatório pre-review-layout-AAAA-MM-DD.md com inventário de escopo, Tracker de Cobertura e achados por severidade. Confere application.info, a estrutura de layout.ftl, CSS, i18n, descritores web, recursos externos e regras exclusivas de Parceiro; consolida as validações genéricas sem duplicar achados. Não revisa widgets, datasets, REST, formulários ou a estrutura Maven completa. Use antes do App Review/submissão à Store.
-argument-hint: caminho raiz do componente Maven e persona Parceiro já classificada pelo orquestrador
+argument-hint: caminho raiz do componente Maven, com o escopo desejado
 ---
 
 # Revisão de Layout de Parceiro Fluig
 
 Esta skill revisa exclusivamente layouts WCM de uma solução de Parceiro para a Store do TOTVS Fluig, em modo somente leitura.
 Esta skill não duplica o contexto; os arquivos em `context/` são a fonte única de verdade.
+
+## Passo 0 — Estrutura e Persona
+
+Antes de revisar, identifique a **estrutura do projeto** seguindo
+[Detecção de estrutura do projeto](../../context/architecture.md#detecção-de-estrutura-do-projeto)
+e emita `Estrutura: <Studio|Maven|Híbrida> (motivo)`. A estrutura **não** define a
+persona.
+
+Em seguida, classifique a persona pela cascata de
+[persona-routing.md](../../context/persona-routing.md): conversa > marcador de
+arquivo > marcador técnico de Store (`component.xml` ou API de slot) > estrutura
+do projeto > pergunta. Emita `Persona: <Parceiro|Consultor> (motivo)` antes de
+continuar. Quando acionada por uma orquestração que já classificou a persona, use
+a persona recebida e não a reclassifique.
+
+- **Parceiro:** prossiga com o procedimento abaixo.
+- **Consultor:** esta skill **não se aplica** — ela é exclusiva de layouts de
+  soluções destinadas à Store. Responda **"não se aplica"**, informe que as regras
+  genéricas estão em [architecture.md](../../context/architecture.md) e **não
+  grave relatório**.
+- **Ambíguo:** pare e pergunte antes de continuar.
 
 ## Objetivo
 
@@ -19,14 +40,14 @@ Produzir um pré-review Markdown único dos módulos `application.type=layout`, 
 - Para revisar o conteúdo de layouts WCM em um componente Maven.
 - Para conferir `application.info`, `layout.ftl`, slots, CSS, i18n, responsividade, descritores web e recursos do layout.
 
-Não use para widgets, datasets, REST, formulários ou para a estrutura Maven completa. A persona Parceiro é recebida do orquestrador e não é reclassificada.
+Não use para widgets, datasets, REST, formulários ou para a estrutura Maven completa.
 
 ## Entradas Esperadas
 
 | Parâmetro | Descrição | Obrigatório |
 |---|---|---|
 | Caminho raiz do componente Maven | Diretório que contém o POM raiz com `<packaging>pom</packaging>`. | Sim |
-| Persona | `Parceiro`, já classificada uma vez pelo orquestrador. | Sim |
+| Persona | Persona já classificada pela orquestração; se ausente, classificar no Passo 0. | Não |
 | Contexto de submissão | Versão aprovada e delta conhecido para avaliar o versionamento semântico. | Não |
 | Foco ou sintoma observado | Área que merece atenção adicional, sem reduzir a cobertura. | Não |
 
@@ -58,7 +79,7 @@ Cada achado usa o contrato definido no contexto, incluindo categoria, `arquivo:l
 
 ## Regras Aplicáveis
 
-- Aplique somente à persona Parceiro herdada. A regra de roteamento e o limite para Consultor estão em [persona-routing.md](../../context/persona-routing.md).
+- Aplique somente à persona Parceiro classificada no Passo 0. A regra de roteamento e o limite para Consultor estão em [persona-routing.md](../../context/persona-routing.md).
 - Restrinja o escopo aos módulos WAR com `application.type=layout`, conforme a [revisão de layouts](../../context/partner-store-review-rules.md#33-revisão-de-layouts-de-parceiro).
 - No descritor, valide os recursos e `simple.deploy` ausente para layout de Parceiro. Ignore completamente propriedades `slot.*`. Para `application.uilayout`, aplique exclusivamente a política canônica: ausência é Crítico/Bloqueante; `false` não gera alerta; `true` registra somente o apontamento Informativo/Baixa Severidade e a recomendação literal definidos em [architecture.md](../../context/architecture.md#integridade-dos-recursos-e-chaves-review). Consulte também [partner-store-conventions.md](../../context/partner-store-conventions.md#2-applicationinfo-exigido-pela-store).
 - Aplique a estrutura de portal, a renderização de slots, a responsividade, i18n, UTF-8, CSS de tema, descritores web e recursos locais pelas regras completas em [architecture.md](../../context/architecture.md), [conventions.md](../../context/conventions.md), [style-guide.md](../../context/style-guide.md) e [backend-java-maven.md](../../context/backend-java-maven.md).
@@ -68,11 +89,11 @@ Cada achado usa o contrato definido no contexto, incluindo categoria, `arquivo:l
 
 ## Política de Fallback
 
-Aplique integralmente os limites e as respostas obrigatórias de [fallback da revisão de layouts](../../context/partner-store-review-rules.md#332-fallback-e-limites-da-revisão). Sem persona Parceiro, POM raiz Maven válido, layout no escopo ou dado crítico confirmável, interrompa conforme o contexto. Se não houver módulo `application.type=layout`, informe exatamente **"Nenhum artefato encontrado"** e encerre sem relatório vazio. Nunca invente estrutura, valor, slot, versão, achado ou recomendação insegura.
+Aplique integralmente os limites e as respostas obrigatórias de [fallback da revisão de layouts](../../context/partner-store-review-rules.md#332-fallback-e-limites-da-revisão). A persona ausente é classificada no Passo 0; se for Consultor, responda "não se aplica", e se permanecer ambígua, pergunte antes de continuar. Sem POM raiz Maven válido, layout no escopo ou dado crítico confirmável, interrompa conforme o contexto. Se não houver módulo `application.type=layout`, informe exatamente **"Nenhum artefato encontrado"** e encerre sem relatório vazio. Nunca invente estrutura, valor, slot, versão, achado ou recomendação insegura.
 
 ## Procedimento
 
-1. Confirme que a persona recebida do orquestrador é Parceiro. Para persona ausente ou diferente, aplique o fallback sem reclassificá-la.
+1. Execute o Passo 0. Para Consultor ou persona ambígua, aplique o fallback.
 2. Localize o POM raiz e inventarie somente os módulos WAR cujo `application.info` declara `application.type=layout`.
 3. Registre no Inventário de Escopo a localização de cada layout, os arquivos agrupados por tipo e o total consolidado de linhas. Registre cada arquivo no Tracker: `application.info`, `layout.ftl`, recursos `.css`/`.scss`, arquivos `.properties`, `jboss-web.xml` e `web.xml`.
 4. Leia integralmente os arquivos do escopo antes de afirmar conformidade ou ausência de propriedade.
@@ -87,11 +108,11 @@ Um arquivo `pre-review-layout-<AAAA-MM-DD>.md` na raiz do componente revisado. O
 
 ## Exemplo de Uso
 
-Use `fluig-code-review-partner-layout ./meu-componente-fluig` com a persona Parceiro já classificada pelo orquestrador. Consulte o [exemplo de layout](../../examples/layout/) para reconhecer a estrutura de referência; ele não substitui o contexto.
+Use `fluig-code-review-partner-layout ./meu-componente-fluig`. A skill classifica a persona no Passo 0 quando ela não vier da orquestração. Consulte o [exemplo de layout](../../examples/layout/) para reconhecer a estrutura de referência; ele não substitui o contexto.
 
 ## Checklist de Validação
 
-- [ ] A persona Parceiro foi recebida do orquestrador e não foi reclassificada.
+- [ ] Estrutura e persona classificadas (Passo 0); persona herdada não foi reclassificada; se Consultor, a skill respondeu "não se aplica" e não gravou relatório.
 - [ ] Somente módulos `application.type=layout` entraram no escopo.
 - [ ] O Inventário de Escopo informa localização, arquivos por tipo e total de linhas.
 - [ ] O Tracker registra leitura integral ou a incompletude foi declarada.

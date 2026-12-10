@@ -145,14 +145,14 @@ Tabela de origem: [conventions.md › Classificação de dataset server-side (re
 | C11 | `java.util.Base64`, `Thread.sleep`, `java.lang.Thread` | [Classificação de dataset](../../context/conventions.md#classificação-de-dataset-server-side-review) |
 | C12 | `java.net.*`/`java.io.*` para conexão externa | [Classificação de dataset](../../context/conventions.md#classificação-de-dataset-server-side-review) |
 | C13 | Multi-empresa sem filtro por empresa | [backend-java-maven.md § Multi-Empresa](../../context/backend-java-maven.md#multi-empresa-securityservice) |
-| C14 | Multi-empresa indeterminável (VERIFICAR MANUALMENTE) | [partner-store-review-rules.md § 22](../../context/partner-store-review-rules.md#22-análise-contextual-e-heurísticas-anti-falso-positivo) |
+| C14 | Multi-empresa indeterminável (VERIFICAR MANUALMENTE) | [Classificação de dataset](../../context/conventions.md#classificação-de-dataset-server-side-review) |
 | C15 | Dataset nativo sem filtro por PK/`companyId` | [datasets-nativos.md § Performance](../../context/datasets-nativos.md#performance-filtrar-pela-chave-primária-pk-e-pela-empresa-companyid) |
 | C16 | `getDataset` em laço sobre lista fixa e pequena | [Decisão de volume (N+1)](../../context/conventions.md#decisão-de-volume-n1) |
 | C17 | `getDataset` em laço sobre volume dependente de dados (N+1) | [Decisão de volume (N+1)](../../context/conventions.md#decisão-de-volume-n1) |
 | C18 | `getDataset` em laço com volume indeterminável | [Decisão de volume (N+1)](../../context/conventions.md#decisão-de-volume-n1) |
 | C19 | Cadeia de datasets com 3 ou mais níveis | [Dataset chamando Dataset](../../context/conventions.md#anti-padrão-dataset-chamando-dataset) |
 | C20 | Dataset consumido por 5 ou mais artefatos | [Mapa de Dependências](../../context/conventions.md#mapa-de-dependências) |
-| C21 | Credencial literal no código | [partner-store-review-rules.md § 2](../../context/partner-store-review-rules.md#2-credenciais-e-tokens-expostos) |
+| C21 | Credencial literal no código | [Classificação de dataset](../../context/conventions.md#classificação-de-dataset-server-side-review) |
 | C22 | Valor fixo dependente do ambiente | [Sem valores fixos de ambiente](../../context/conventions.md#sem-valores-fixos-de-ambiente) |
 | C23 | Serviço externo por `http://` | [URLs externas com SSL/TLS](../../context/conventions.md#urls-externas-com-ssltls) |
 | C24 | Sintaxe ES6+ no Rhino | [technologies.md › Runtime Rhino](../../context/technologies.md#runtime-rhino-sintaxe-rígida-não-é-es6) |

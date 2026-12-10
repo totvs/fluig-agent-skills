@@ -15,7 +15,7 @@
 | Persona | Quem é (pelo destino) | O que carrega |
 |---------|------------------------|----------------|
 | **Consultor (Cliente)** | Desenvolve uma solução exclusiva para uma empresa (empregador ou cliente), sem publicar na Store | Core: [architecture.md](architecture.md), [conventions.md](conventions.md), [conventions-form.md](conventions-form.md), [processo-bpm.md](processo-bpm.md), [style-guide.md](style-guide.md), [technologies.md](technologies.md), [business-components.md](business-components.md), [datasets-nativos.md](datasets-nativos.md), [backend-java-maven.md](backend-java-maven.md) (quando a estrutura for Maven/Java), [writing-style-guide.md](writing-style-guide.md), [references/](references/) + [platform-constitution.md](platform-constitution.md) |
-| **Parceiro (Store)** | Desenvolve um produto para oferecer a diferentes empresas, com publicação na Store do TOTVS Fluig (App Review) | Tudo o que o Consultor carrega **+** [partner-store-architecture.md](partner-store-architecture.md), [partner-store-conventions.md](partner-store-conventions.md), [backend-java-maven.md](backend-java-maven.md), [partner-store-review-rules.md](partner-store-review-rules.md) |
+| **Parceiro (Store)** | Desenvolve um produto para oferecer a diferentes empresas, com publicação na Store do TOTVS Fluig (App Review) | Tudo o que o Consultor carrega **+** [partner-store-architecture.md](partner-store-architecture.md), [partner-store-conventions.md](partner-store-conventions.md), [backend-java-maven.md](backend-java-maven.md), [partner-store-review-rules.md](partner-store-review-rules.md), [partner-form-review-rules.md](partner-form-review-rules.md), [partner-rest-review-rules.md](partner-rest-review-rules.md), [partner-process-review-rules.md](partner-process-review-rules.md) |
 
 O **cargo** sozinho ("sou parceiro", "sou consultor") **não** decide: vale como
 dica, mas quem decide é o destino. Isso evita o erro silencioso do parceiro que
@@ -146,8 +146,11 @@ cabeçalho e estas 3 opções:
 - **Parceiro** carrega **tudo o que o Consultor carrega** mais a camada de
   Store: [partner-store-architecture.md](partner-store-architecture.md),
   [partner-store-conventions.md](partner-store-conventions.md),
-  [backend-java-maven.md](backend-java-maven.md) e
-  [partner-store-review-rules.md](partner-store-review-rules.md).
+  [backend-java-maven.md](backend-java-maven.md),
+  [partner-store-review-rules.md](partner-store-review-rules.md),
+  [partner-form-review-rules.md](partner-form-review-rules.md),
+  [partner-rest-review-rules.md](partner-rest-review-rules.md) e
+  [partner-process-review-rules.md](partner-process-review-rules.md).
 
 ## Nunca misture
 

@@ -79,7 +79,7 @@ escopo.
 |----------|---------------------|
 | Caminho inválido ou ausente | Solicitar o caminho do módulo REST ou da raiz do componente. Não inventar a estrutura. |
 | Persona diferente de Parceiro | Informar **"não se aplica"** e encerrar sem relatório da Store. |
-| Tipo de solução no App Review ausente | Solicitar o tipo antes de classificar achados da Store. |
+| Tipo de solução no App Review ausente | Prosseguir com as regras independentes da categoria e registrar a limitação; não inventar o tipo. |
 | Nenhum módulo ou endpoint REST localizado | Informar **"Nenhum artefato encontrado"** e encerrar sem relatório vazio. |
 | Arquivo aplicável não lido | Registrar `❌` e marcar **"NÃO CONCLUÍDO — Cobertura Incompleta"**. |
 | Autenticação, autorização ou tenant dependente de código fora do escopo | Solicitar a evidência ou registrar a limitação. Não presumir conformidade. |
@@ -104,7 +104,7 @@ deduplicação de
 
 ## Procedimento de consolidação
 
-1. Confirmar a persona Parceiro, o destino Store e o tipo de solução.
+1. Confirmar a persona Parceiro e o destino Store; registrar o tipo de solução quando informado, sem interromper a revisão quando ele estiver ausente.
 2. Validar o caminho e localizar os módulos e endpoints REST do escopo.
 3. Inventariar os arquivos aplicáveis e lê-los integralmente.
 4. Registrar o Tracker de Cobertura.

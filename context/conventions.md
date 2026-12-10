@@ -1345,10 +1345,12 @@ qualquer dataset intermediário quebra a cadeia inteira.
 ### Classificação de dataset server-side (review)
 
 Fonte de verdade das verificações **Core** de um dataset customizado (JavaScript
-no Rhino): valem para qualquer persona. As regras exclusivas da Store (prefixo de
-parceiro, local e registro no `component.xml`, datasource interno da plataforma,
-logs e versionamento) ficam em
-[partner-store-review-rules.md § 24](partner-store-review-rules.md#24-datasets--estrutura-classificação-e-mapa-de-dependências).
+no Rhino): valem para qualquer persona.
+
+> **Parceiro (Store):** as regras exclusivas da Store (prefixo de parceiro, local
+> e registro no `component.xml`, datasource interno da plataforma, logs e
+> versionamento) ficam em
+> [partner-store-review-rules.md § 24](partner-store-review-rules.md#24-datasets--estrutura-classificação-e-mapa-de-dependências).
 
 A coluna **Dono da regra** indica a seção que define o comportamento. Quando o
 dono é esta subseção, a regra é definida aqui e não se repete em outro arquivo.
@@ -1368,14 +1370,14 @@ dono é esta subseção, a regra é definida aqui e não se repete em outro arqu
 | C11 | Uso de `java.util.Base64`, `Thread.sleep` ou `importClass(java.lang.Thread)` | Crítico | Esta subseção |
 | C12 | `java.net.*` ou `java.io.*` para conexão externa. Preferir `fluigAPI.getAuthorizeClientService()` com o Cadastro de Serviços | Baixo | Esta subseção |
 | C13 | Consulta a dados de vários tenants sem filtro por empresa (vazamento multi-empresa) | Crítico | [backend-java-maven.md § Multi-Empresa](backend-java-maven.md#multi-empresa-securityservice) |
-| C14 | Mesmo caso de C13, quando não é possível determinar se a consulta filtra pela empresa | Médio · VERIFICAR MANUALMENTE | [partner-store-review-rules.md § 22](partner-store-review-rules.md#22-análise-contextual-e-heurísticas-anti-falso-positivo) |
+| C14 | Mesmo caso de C13, quando não é possível determinar se a consulta filtra pela empresa | Médio · VERIFICAR MANUALMENTE | Esta subseção |
 | C15 | Dataset nativo consultado sem filtro pela PK ou por `companyId` | Baixo | [datasets-nativos.md § Performance](datasets-nativos.md#performance-filtrar-pela-chave-primária-pk-e-pela-empresa-companyid) |
 | C16 | `DatasetFactory.getDataset` em `for`, `while` ou `.forEach` sobre coleção fixa e pequena, definida no próprio código | Baixo | Esta subseção (ver Decisão de volume) |
 | C17 | `DatasetFactory.getDataset` em laço sobre coleção vinda de outro dataset, de serviço externo ou de `constraints` (padrão N+1) | Alto | Esta subseção (ver Decisão de volume) |
 | C18 | `DatasetFactory.getDataset` em laço com volume que não é possível determinar | Médio · VERIFICAR MANUALMENTE | Esta subseção (ver Decisão de volume) |
 | C19 | Cadeia de datasets com 3 ou mais níveis | Alto | [Anti-padrão "Dataset chamando Dataset"](#anti-padrão-dataset-chamando-dataset) |
 | C20 | Dataset consumido por 5 ou mais artefatos (gargalo potencial) | Informativo | Esta subseção |
-| C21 | Credencial literal no código (senha, token, `Bearer`, API key) | Crítico | [partner-store-review-rules.md § 2](partner-store-review-rules.md#2-credenciais-e-tokens-expostos) |
+| C21 | Credencial literal no código (senha, token, `Bearer`, API key) | Crítico | Esta subseção |
 | C22 | Valor fixo que depende do ambiente do cliente (código de empresa, login de usuário, host, caminho absoluto) | Alto | [Sem valores fixos de ambiente](#sem-valores-fixos-de-ambiente) |
 | C23 | Serviço externo consumido por `http://` | Crítico | [URLs externas com SSL/TLS](#urls-externas-com-ssltls) |
 | C24 | Sintaxe ES6+ que o Rhino não garante (arrow function, `let`/`const`, template literal, classe). O dataset pode falhar em tempo de execução | Alto | [technologies.md › Runtime Rhino](technologies.md#runtime-rhino-sintaxe-rígida-não-é-es6) |
@@ -1398,17 +1400,21 @@ que o laço percorre:
 Nos três casos, a recomendação é consultar **uma única vez**, fora do laço, com
 `constraints` que tragam todos os registros necessários, e indexar o resultado em
 memória. Não recomende apenas remover a consulta, nem consultar dataset de alto
-volume (`colleague`, `document`, `group`) sem `constraints`
-([partner-store-review-rules.md § 14](partner-store-review-rules.md#14-recomendações-de-correção-seguras)).
-Nenhum caso do N+1 é Crítico.
+volume (`colleague`, `document`, `group`) sem `constraints`. Nenhum caso do N+1
+é Crítico.
+
+> **Parceiro (Store):** as recomendações de correção também devem respeitar
+> [§ 14](partner-store-review-rules.md#14-recomendações-de-correção-seguras).
 
 #### Mapa de Dependências
 
 Para um conjunto de datasets, mapear por dataset quem ele chama
 (`DatasetFactory.getDataset("nome")`) e quem o chama no escopo. Contar as
-chamadas de cada dataset, sem agrupá-las como "várias"
-([partner-store-review-rules.md § 23](partner-store-review-rules.md#23-contagem-e-classificação-de-chamadas-síncronas-volumetria)).
-O mapa alimenta C16 a C20.
+chamadas de cada dataset, sem agrupá-las como "várias". O mapa alimenta C16 a
+C20.
+
+> **Parceiro (Store):** a volumetria aplicada no App Review está em
+> [§ 23](partner-store-review-rules.md#23-contagem-e-classificação-de-chamadas-síncronas-volumetria).
 
 #### O que não gera achado
 

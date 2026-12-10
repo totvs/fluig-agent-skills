@@ -1,6 +1,6 @@
 ---
 name: fluig-code-review-partner-process
-description: Revise, em modo somente leitura, os códigos e scripts diretamente vinculados a processos de uma solução Parceiro para a Store do TOTVS Fluig e produza um relatório de pré-review por processo, sem avaliar BPM ou fluxos.
+description: Revisa, em modo somente leitura, os códigos e scripts diretamente vinculados a processos de uma solução de Parceiro destinada à Store do TOTVS Fluig e grava um relatório pre-review-process-<process-code>-AAAA-MM-DD.md por processo. Cobre eventos server-side, Atividades de Serviço, runtime Rhino/ES5, integrações, segurança, parametrização e uso de APIs públicas oficiais, sem avaliar BPM, diagrama BPMN, modelagem, etapas, transições, workflow ou desenho de processo. Não revisa widgets, layouts, formulários, datasets autônomos, REST, descritores ou a estrutura Maven/EAR. Exclusiva da persona Parceiro (Store). Use antes do App Review/submissão à Store, quando o desenvolvedor pedir auditoria dos scripts de processo sem reescrever o código.
 argument-hint: caminho do processo ou da raiz da solução Parceiro, com o escopo desejado
 ---
 
@@ -8,6 +8,27 @@ argument-hint: caminho do processo ou da raiz da solução Parceiro, com o escop
 
 Esta skill não duplica o contexto; as regras detalhadas vivem nos arquivos de
 [`../../context/`](../../context/).
+
+## Passo 0 — Estrutura e Persona
+
+Antes de revisar, identifique a **estrutura do projeto** seguindo
+[Detecção de estrutura do projeto](../../context/architecture.md#detecção-de-estrutura-do-projeto)
+e emita `Estrutura: <Studio|Maven|Híbrida> (motivo)`. A estrutura **não** define a
+persona.
+
+Em seguida, classifique a persona pela cascata de
+[persona-routing.md](../../context/persona-routing.md): conversa > marcador de
+arquivo > marcador técnico de Store (`component.xml` ou API de slot) > estrutura
+do projeto > pergunta. Emita `Persona: <Parceiro|Consultor> (motivo)` antes de
+continuar. Quando acionada por uma orquestração que já classificou a persona, use
+a persona recebida e não a reclassifique.
+
+- **Parceiro:** prossiga com o procedimento abaixo.
+- **Consultor:** esta skill **não se aplica** — ela é exclusiva dos scripts de
+  processo de soluções destinadas à Store. Responda **"não se aplica"**, informe
+  que as regras genéricas estão em [processo-bpm.md](../../context/processo-bpm.md)
+  e **não grave relatório**.
+- **Ambíguo:** pare e pergunte antes de continuar.
 
 ## Objetivo
 
@@ -29,8 +50,8 @@ ou desenho de processo.
 | Parâmetro | Obrigatoriedade | Descrição |
 |-----------|-----------------|-----------|
 | Caminho alvo | Sim | Diretório do processo ou raiz da solução Parceiro. |
-| Destino da entrega | Sim | Evidência de publicação na Store ou persona Parceiro já classificada. |
-| Tipo de solução no App Review | Sim | Categoria usada para aplicar a classificação pertinente da Store. |
+| Persona | Não | Persona já classificada pela orquestração; se ausente, classificar no Passo 0. |
+| Tipo de solução no App Review | Não | Flows / Aplicativo / Runner, quando disponível, para ajustar a classificação pertinente da Store. |
 | Escopo | Não | Um processo específico ou os processos identificados no alvo. |
 | Contexto de publicação | Não | Versão-alvo, histórico de publicação e evidências aplicáveis. |
 | Resultados de revisões relacionadas | Não | Achados já produzidos para os mesmos scripts ou recursos vinculados. |
@@ -47,7 +68,7 @@ ou desenho de processo.
 
 ## Estrutura de Saída
 
-Produza `pre-review-process-<process-code>-<YYYY-MM-DD>.md` na raiz do alvo,
+Produza `pre-review-process-<process-code>-<AAAA-MM-DD>.md` na raiz do alvo,
 um por processo. A ordem das seções, o Tracker de Cobertura, o contrato de
 achado, as severidades e o parecer final seguem
 [partner-store-review-rules.md](../../context/partner-store-review-rules.md).
@@ -70,15 +91,17 @@ achado, as severidades e o parecer final seguem
 
 ## Política de Fallback
 
-Solicite entrada obrigatória, evidência ou fonte oficial ausente. Para persona
-diferente de Parceiro, caminho inválido, ausência de scripts, cobertura
+Solicite entrada obrigatória, evidência ou fonte oficial ausente. O tipo de
+solução é opcional: quando não for informado, prossiga com as regras
+independentes da categoria, registre a limitação e não invente o tipo. Para
+persona diferente de Parceiro, caminho inválido, ausência de scripts, cobertura
 incompleta, evidência ambígua ou pedido de validação de BPM ou fluxo, aplique a
 [política de fallback](../../context/partner-process-review-rules.md) sem
 inventar API, assinatura, estrutura, exceção, severidade ou achado.
 
 ## Procedimento
 
-1. Confirmar persona, destino Store, tipo de solução e escopo.
+1. Executar o Passo 0; registrar o tipo de solução quando informado e delimitar o escopo.
 2. Delimitar um processo por relatório, excluindo BPM e elementos de modelagem.
 3. Inventariar e ler integralmente os scripts e recursos diretamente vinculados.
 4. Aplicar as regras referenciadas, com evidências, exceções, severidade e
@@ -96,13 +119,18 @@ desenho de processo.
 
 ## Exemplo de Uso
 
-Consulte o [exemplo de dataset server-side em Rhino](../../examples/dataset/) como
-referência de sintaxe de scripting server-side. O exemplo não substitui as regras
-de processo e Store do contexto.
+```text
+fluig-code-review-partner-process ./meu-componente-fluig/processes/aprovacao
+```
+
+Consulte [processo-bpm.md](../../context/processo-bpm.md) para as regras de
+eventos e Atividades de Serviço. O exemplo de uso não substitui as regras de
+processo e Store do contexto.
 
 ## Checklist de Validação
 
-- [ ] A persona é Parceiro, o destino é a Store e o tipo de solução foi informado.
+- [ ] Estrutura e persona classificadas (Passo 0); persona herdada não foi reclassificada; se Consultor, a skill respondeu "não se aplica" e não gravou relatório.
+- [ ] O tipo de solução foi registrado quando informado; sua ausência não interrompeu a revisão nem gerou categoria inventada.
 - [ ] Cada relatório cobre um processo, seus scripts e recursos diretamente vinculados.
 - [ ] O escopo exclui BPM, modelagem, etapas, transições, workflow e desenho de processo.
 - [ ] O inventário e o Tracker comprovam leitura integral dos arquivos aplicáveis.

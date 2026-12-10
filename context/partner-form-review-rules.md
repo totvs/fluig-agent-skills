@@ -59,6 +59,7 @@ Cada achado consolidado conserva uma única origem (`base` ou `delta`).
 | Condição | Conduta obrigatória |
 |----------|---------------------|
 | Caminho inválido ou ausente | Informar o problema e solicitar um caminho de formulário ou raiz válido. Não inventar a estrutura. |
+| Tipo de solução no App Review ausente | Prosseguir com as regras independentes da categoria e registrar a limitação; não inventar o tipo. |
 | Nenhum formulário localizado no escopo | Informar **"Nenhum formulário encontrado"** e encerrar sem relatório vazio. |
 | Recurso aplicável não lido | Registrar `❌` no Tracker e marcar o relatório como **"NÃO CONCLUÍDO — Cobertura Incompleta"**. |
 | Resultado de revisão base indisponível | Solicitar o resultado ou registrar que a cobertura consolidada não foi comprovada; não presumir conformidade da camada base. |
@@ -82,7 +83,8 @@ mesmo contexto.
 ## Procedimento de consolidação
 
 1. Confirmar a persona recebida ou classificá-la conforme
-   [persona-routing.md](persona-routing.md).
+   [persona-routing.md](persona-routing.md); registrar o tipo de solução quando
+   informado, sem interromper a revisão quando ele estiver ausente.
 2. Delimitar um formulário e seus recursos diretamente vinculados.
 3. Inventariar e ler integralmente os itens aplicáveis, atualizando o Tracker.
 4. Obter os resultados das revisões base quando existirem.

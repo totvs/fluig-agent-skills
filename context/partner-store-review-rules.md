@@ -292,8 +292,10 @@ O App Review classifica requisitos em duas categorias conforme o tipo de soluç�
 | **Impede aprovação** | Requisito obrigatório violado — bloqueia publicação na Store |
 | **Recomendado** | Melhoria esperada — não bloqueia, mas eleva qualidade e pode ser cobrado em futuras revisões |
 
-A classificação varia por tipo de solução (Flows, Aplicativo, Runner). A skill
-deve perguntar o tipo ao parceiro e aplicar a coluna correspondente.
+A classificação varia por tipo de solução (Flows, Aplicativo, Runner). Quando o
+tipo for informado, a skill aplica a coluna correspondente. Quando estiver
+ausente, a skill prossegue com os requisitos cuja classificação independe da
+categoria, registra a limitação no relatório e não inventa nem presume o tipo.
 
 ### Achados que impedem aprovação (Aplicativo)
 
