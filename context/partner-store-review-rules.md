@@ -292,8 +292,10 @@ O App Review classifica requisitos em duas categorias conforme o tipo de soluç�
 | **Impede aprovação** | Requisito obrigatório violado — bloqueia publicação na Store |
 | **Recomendado** | Melhoria esperada — não bloqueia, mas eleva qualidade e pode ser cobrado em futuras revisões |
 
-A classificação varia por tipo de solução (Flows, Aplicativo, Runner). A skill
-deve perguntar o tipo ao parceiro e aplicar a coluna correspondente.
+A classificação varia por tipo de solução (Flows, Aplicativo, Runner). Quando o
+tipo for informado, a skill aplica a coluna correspondente. Quando estiver
+ausente, a skill prossegue com os requisitos cuja classificação independe da
+categoria, registra a limitação no relatório e não inventa nem presume o tipo.
 
 ### Achados que impedem aprovação (Aplicativo)
 
@@ -568,25 +570,27 @@ automático. Verificar mecanismo de recuperação (checkpoint/rollback); ausênc
 
 ## 24. Datasets — Estrutura, Classificação e Mapa de Dependências
 
-Regras de pré-review/geração/refatoração de datasets server-side além da segurança SQL
-([§ 2](#2-credenciais-e-tokens-expostos), [§ 12](#12-classificação-de-origem-xss)–[§ 14](#14-recomendações-de-correção-seguras)).
+Delta Store das verificações de dataset server-side: só o que vale para o **Parceiro (Store)**.
+As verificações **Core** (C01 a C28, incluindo o Mapa de Dependências) são fonte de verdade em
+[conventions.md › Classificação de dataset server-side (review)](conventions.md#classificação-de-dataset-server-side-review)
+e não se repetem aqui. Credenciais, valores fixos e SSL/TLS seguem em
+[§ 2](#2-credenciais-e-tokens-expostos), [§ 16](#16-valores-fixos-de-ambiente-hardcode-proibido) e [§ 18](#18-ssltls-obrigatório-em-serviços-externos);
+as recomendações de correção seguem o [§ 14](#14-recomendações-de-correção-seguras).
 
-| Aspecto | Regra |
-|---------|-------|
-| Funções nomeadas | Registrar quais das 4 existem (`createDataset`, `defineStructure`, `onSync`, `onMobileSync`) como informativo — ausência não é violação por si só |
-| Classificação por tipo | Classificar cada dataset: Integração REST, Integração SOAP, Utilitário ou Lista/Consulta — orienta a análise de risco |
-| Proxy SQL aberto | Query montada a partir de `fields[0]` ou `constraints[x].initialValue` recebidos externamente → Crítica. Query hardcoded internamente → OK |
-| Classes internas via stub | `com.totvs.technology.*` instanciada por `ServiceManager`/`serviceHelper.instantiate()` (stub de WebService) → OK; instanciada diretamente com `new` → Crítica |
-| `java.util.Base64` / `Thread.sleep` / `importClass(java.lang.Thread)` | Proibido |
-| `java.net.*` / `java.io.*` | Recomendação — preferir `fluigAPI.getAuthorizeClientService()` com Cadastro de Serviços |
-| SDK público | `DatasetBuilder`, `DatasetFactory`, `log`, `fluigAPI`, `com.fluig.sdk.*`, `javax.naming.InitialContext` (JDBC cadastrado) → OK |
-| Cache global | Variável global usada como cache (ex.: `HashMap`) → OK; variável global sem uso → poluição |
-| Prefixo de log | Logs sem prefixo `@NomeSolucao` → Recomendado (rastreabilidade); `[DEBUG]` em produção → evitar; log de token/senha → Crítica |
+| ID | Verificação | Severidade | Base da regra |
+|----|-------------|------------|---------------|
+| S01 | Nome do dataset (arquivo `.js` e `<code>`) sem o prefixo `<PREFIXO_PARCEIRO>_` | Crítico | [partner-store-conventions.md § 6.2](partner-store-conventions.md#62-aplicação-por-tipo-de-artefato) |
+| S02 | Dois prefixos de parceiro diferentes no mesmo projeto | Alto | [partner-store-conventions.md § 6.4](partner-store-conventions.md#64-persistência-este-arquivo-é-a-memória-permanente-do-prefixo) |
+| S03 | Lookup JNDI de `FluigDS` ou `FluigDSRO` (datasource interno da plataforma) | Crítico | Esta seção |
+| S04 | `.js` de `dependencyFiles/datasets/` sem `<dependency>` no `component.xml` e sem wizard que o instale | Crítico | [partner-store-architecture.md › Datasets do componente](partner-store-architecture.md#datasets-do-componente-dependencyfilesdatasets) |
+| S05 | `<code>` da `<dependency>` diferente do nome do arquivo `.js` | Médio · VERIFICAR MANUALMENTE | [partner-store-architecture.md › Datasets do componente](partner-store-architecture.md#datasets-do-componente-dependencyfilesdatasets) |
+| S06 | Dataset fora de `dependencyFiles/datasets/` sem wizard que o instale | Crítico | [§ 28](#28-java-build-e-empacotamento--exigências-da-store) |
+| S07 | Log de token ou senha | Crítico | Esta seção |
+| S08 | Log sem o prefixo `@NomeSolucao` (rastreabilidade) | Baixo | Esta seção |
+| S09 | Log `[DEBUG]` destinado a produção | Baixo | Esta seção |
 
-**Mapa de Dependências (obrigatório para conjuntos de datasets):** para cada dataset
-mapear quem ele chama (`DatasetFactory.getDataset("nome")`) e quem o chama.
-Cadeia de 3+ níveis → alerta de performance; chamada dentro de loop → violação;
-dataset consumido por 5+ artefatos → gargalo potencial (informativo).
+**Mapa de Dependências:** regra Core, em
+[conventions.md › Mapa de Dependências](conventions.md#mapa-de-dependências).
 
 ---
 
@@ -743,7 +747,8 @@ exposto em relatórios ao parceiro.
 | Ícones personalizados | [§ 21](#21-ícones-personalizados-de-páginas-e-widgets) |
 | Análise contextual e anti-falso-positivo | [§ 22](#22-análise-contextual-e-heurísticas-anti-falso-positivo) |
 | Volumetria de chamadas síncronas | [§ 23](#23-contagem-e-classificação-de-chamadas-síncronas-volumetria) |
-| Datasets: estrutura, tipo e dependências | [§ 24](#24-datasets--estrutura-classificação-e-mapa-de-dependências) |
+| Datasets: classificação, proxy SQL, laços e Mapa de Dependências (Core) | [conventions.md › Classificação de dataset server-side (review)](conventions.md#classificação-de-dataset-server-side-review) |
+| Datasets: delta Store (prefixo, `component.xml`, `FluigDS`, logs) | [§ 24](#24-datasets--estrutura-classificação-e-mapa-de-dependências) (reduzido) |
 | Eventos BPM/formulário/globais | [§ 25](#25-eventos-de-processo-bpm-formulário-e-globais) |
 | Cobertura de validação de formulário | [§ 26](#26-cobertura-de-validação-de-formulário) |
 | Integração de frameworks front-end | [§ 27](#27-integração-de-frameworks-front-end-angular--react--vue) |

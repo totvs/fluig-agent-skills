@@ -23,6 +23,7 @@ pergunta (ver a Política de Fallback da skill):
 | `<SEU_GROUP_ID>` | `groupId` Maven do projeto do parceiro |
 | `<SEU_ARTIFACT_ID>` | `artifactId` base do projeto (prefixo dos diretórios dos módulos) |
 | `<SEU_APPLICATION_CODE>` | `application.code` da solução (usado no `contextRoot` do EAR) |
+| `<PREFIXO_PARCEIRO>` | Prefixo de parceiro obrigatório no `<code>` e no arquivo de cada dataset |
 
 ## Estrutura de módulos esperada
 
@@ -43,7 +44,10 @@ de [`../../context/backend-java-maven.md`](../../context/backend-java-maven.md).
 │   └── maven.config                     ← origem canônica da versão (-Drevision=X.Y.Z)
 ├── <SEU_ARTIFACT_ID>-config/            ← WAR (obrigatório) — component.xml, pages.xml
 │   ├── pom.xml
-│   └── src/main/...
+│   └── src/main/
+│       └── resources/
+│           └── dependencyFiles/
+│               └── datasets/            ← datasets do componente (<PREFIXO_PARCEIRO>_<nome>.js)
 ├── <SEU_ARTIFACT_ID>-widget/            ← WAR (opcional)
 │   ├── pom.xml
 │   └── src/main/...
@@ -87,12 +91,35 @@ herança de POM, `${revision}`, Nexus, `dependencyManagement`) é fonte de verda
 (seções "Empacotamento EAR", "POM Raiz — Elementos Estruturais" e "Herança de POM
 nos Módulos").
 
+## Datasets do componente (módulo `config`)
+
+Datasets server-side entregues com o componente ficam em
+`<SEU_ARTIFACT_ID>-config/src/main/resources/dependencyFiles/datasets/` e são
+registrados no `component.xml` do módulo config. Trecho mínimo de registro:
+
+```xml
+<dependencies>
+  <dependency>
+    <code><PREFIXO_PARCEIRO>_consulta_cliente</code>
+    <file>dependencyFiles/datasets/<PREFIXO_PARCEIRO>_consulta_cliente.js</file>
+    <resourceType>dataset</resourceType>
+  </dependency>
+</dependencies>
+```
+
+O `<code>` é igual ao nome do arquivo sem `.js` e carrega o prefixo de parceiro. A
+definição completa (local, registro, elementos, chave e implantação) é fonte de
+verdade em
+[Datasets do componente](../../context/partner-store-architecture.md#datasets-do-componente-dependencyfilesdatasets).
+
 ## O que o revisor cruza contra este baseline
 
 - Presença dos módulos obrigatórios (`config` + `pack`) e ordenação canônica.
 - Coerência do empacotamento EAR (cada WAR como `webModule`; EJB/JAR como
   `dependency` por `<type>`).
 - `contextRoot` alinhado ao `<SEU_APPLICATION_CODE>`.
+- Cada dataset em `dependencyFiles/datasets/` com `<dependency>` correspondente
+  (`resourceType=dataset`) e `<code>` com `<PREFIXO_PARCEIRO>_`.
 - Sincronia de versão entre os descritores do pacote (`.mvn/maven.config`,
   `pom.xml`, `application.info`, `component.xml`, `STORE-INFO.md`, `MANUAL.md`).
 

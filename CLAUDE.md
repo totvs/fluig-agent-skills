@@ -62,8 +62,9 @@ a persona) e podem aparecer num projeto Maven de Consultor.
   REST via `fetch`, sintaxe do `SuperWidget.extend`), válidas para toda persona.
 - `context/persona-routing.md` — cascata de classificação Parceiro × Consultor.
 - `context/partner-store-architecture.md`, `context/partner-store-conventions.md`,
-  `context/partner-store-review-rules.md` — camada exclusiva da persona Parceiro
-  (Store); para layouts, complementa a política canônica de `application.info` em
+  `context/partner-store-review-rules.md`, `context/partner-form-review-rules.md`,
+  `context/partner-rest-review-rules.md`, `context/partner-process-review-rules.md`
+  — camada exclusiva da persona Parceiro (Store); para layouts, complementa a política canônica de `application.info` em
   `context/architecture.md`.
 
 ### Skills — procedimentos (`skills/<nome>/SKILL.md`)
@@ -76,10 +77,12 @@ recebe um argumento, ele é descrito em `argument-hint`.
 - **Modernização (7):** `fluig-migrate-jquery-es6`, `fluig-optimize-performance`,
   `fluig-improve-accessibility`, `fluig-validate-security`, `fluig-dark-mode`,
   `fluig-internationalization`, `fluig-style-guide-helpers`.
-- **Revisão (8):** `fluig-code-review`, `fluig-review-performance`, `fluig-review-security`,
+- **Revisão (12):** `fluig-code-review`, `fluig-review-performance`, `fluig-review-security`,
   `fluig-review-accessibility`, `fluig-best-practices`, `fluig-code-review-partner-component`,
-  `fluig-code-review-partner-widgets`, `fluig-code-review-partner-layout`
-  (as três últimas exclusivas da persona Parceiro).
+  `fluig-code-review-partner-widgets`, `fluig-code-review-partner-layout`,
+  `fluig-code-review-partner-form`, `fluig-code-review-partner-rest`,
+  `fluig-code-review-partner-datasets`, `fluig-code-review-partner-process`
+  (as sete últimas exclusivas da persona Parceiro).
 
 ### Exemplos (`examples/`)
 

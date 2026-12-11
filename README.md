@@ -56,6 +56,9 @@ fluig-agent-skills/
 │   ├── partner-store-architecture.md       # arquitetura/provisionamento exclusivo de Parceiro (Store)
 │   ├── partner-store-conventions.md        # convenções exclusivas de Parceiro (prefixo, application.info, versionamento)
 │   ├── partner-store-review-rules.md       # regras de revisão de Parceiro para o App Review da Store
+│   ├── partner-form-review-rules.md        # política de pré-review de formulários de Parceiro
+│   ├── partner-rest-review-rules.md        # política de pré-review da camada REST de Parceiro
+│   ├── partner-process-review-rules.md     # política de pré-review de código de processo de Parceiro
 │   └── references/                   # tabelas de referência (ícones, slots de layouts nativos, etc.)
 ├── skills/                           # procedimentos especializados — "como fazer"
 │   └── <nome>/SKILL.md               # cada skill é um diretório com um SKILL.md
@@ -122,7 +125,7 @@ seu-projeto/
     ├── copilot-instructions.md # instrução para o copilot 
     ├── skills/                 # copie o skills/ deste pacote
     │   └── <nome>/SKILL.md
-    ├── context/                # copie o context/ deste pacote (os 15 .md + references/)
+    ├── context/                # copie o context/ deste pacote (os 18 .md + references/)
     │   ├── architecture.md
     │   ├── technologies.md
     │   ├── conventions.md
@@ -130,7 +133,9 @@ seu-projeto/
     │   ├── style-guide.md
     │   ├── ...                  # business-components, datasets-nativos, processo-bpm,
     │   │                        # writing-style-guide, backend-java-maven,
-    │   │                        # platform-constitution, persona-routing
+    │   │                        # platform-constitution, persona-routing,
+    │   │                        # partner-form-review-rules, partner-rest-review-rules,
+    │   │                        # partner-process-review-rules
     │   ├── partner-store-*.md   # camada Parceiro/Store (architecture/conventions/review-rules)
     │   └── references/
     └── examples/               # copie o examples/ deste pacote
@@ -179,11 +184,11 @@ Com essa disposição os links relativos das skills resolvem corretamente:
 | `context/backend-java-maven.md` | Backend Java e projeto Maven multi-módulo (empacotamento EAR, dependências/plugins Maven, Nexus, JNDI, `ServiceLocator`, DAO, persistência, multi-tenant, respostas REST e i18n na camada Java). Genérico para qualquer persona. |
 | `context/platform-constitution.md` | As 3 regras técnicas base válidas para toda persona: i18n em `.js`, chamadas REST via `fetch`, sintaxe do `SuperWidget.extend`. |
 | `context/persona-routing.md` | A cascata de classificação da persona do desenvolvedor (Parceiro × Consultor). |
-| `context/partner-store-architecture.md`, `context/partner-store-conventions.md`, `context/partner-store-review-rules.md` | Camada exclusiva da persona Parceiro (Store): arquitetura e provisionamento do módulo de configuração, convenções e prefixo de parceiro e regras de App Review. |
+| `context/partner-store-architecture.md`, `context/partner-store-conventions.md`, `context/partner-store-review-rules.md`, `context/partner-form-review-rules.md`, `context/partner-rest-review-rules.md`, `context/partner-process-review-rules.md` | Camada exclusiva da persona Parceiro (Store): arquitetura e provisionamento do módulo de configuração, convenções e prefixo de parceiro, regras de App Review e políticas de pré-review de formulários, REST e código de processo. |
 
 ## Skills disponíveis
 
-19 skills agrupadas por intenção (4 geração, 7 modernização, 8 revisão). Cada uma vive em `skills/<nome>/SKILL.md` e é selecionada pela sua `description`.
+23 skills agrupadas por intenção (4 geração, 7 modernização, 12 revisão). Cada uma vive em `skills/<nome>/SKILL.md` e é selecionada pela sua `description`.
 
 ### Geração (scaffolding) — "criar do zero"
 
@@ -218,6 +223,11 @@ Com essa disposição os links relativos das skills resolvem corretamente:
 | `fluig-code-review-partner-component` | Pré-review da **estrutura** do projeto Maven de uma solução de Parceiro para a Store (POMs, EAR, `component.xml`, `pages.xml`, versionamento, prefixo). Exclusiva da persona Parceiro. |
 | `fluig-code-review-partner-widgets` | Pré-review dos **widgets** de uma solução de Parceiro para a Store (`application.info` da Store, JS/FTL/CSS, segurança e performance frontend, ícones, Componentes de Negócio). Exclusiva da persona Parceiro. |
 | `fluig-code-review-partner-layout` | Pré-review dos **layouts WCM** de uma solução de Parceiro para a Store (`application.info`, `layout.ftl`, slots, CSS, i18n e descritores web), com inventário de escopo e Tracker de Cobertura. Exclusiva da persona Parceiro. |
+| `fluig-code-review-partner-form` | Pré-review de cada **formulário** de uma solução de Parceiro para a Store (HTML, eventos, arquivos de locale e recursos diretamente vinculados), com relatório por formulário e deduplicação dos achados base e delta. Exclusiva da persona Parceiro. |
+| `fluig-code-review-partner-rest` | Pré-review da **camada REST JAX-RS** de uma solução de Parceiro para a Store (endpoints, autenticação e autorização, tenant, contratos HTTP, erros, logs, i18n Java, dependências e APIs públicas), sem revisar a implementação interna de `service` ou `entity`. Exclusiva da persona Parceiro. |
+| `fluig-code-review-partner-datasets` | Pré-review dos datasets customizados (Rhino/ES5) de uma solução de Parceiro (Store): grava o relatório `pre-review-dataset-AAAA-MM-DD.md` por severidade, sem reescrever o código. Exclusiva da persona Parceiro. |
+| `fluig-code-review-partner-process` | Pré-review dos códigos e scripts diretamente vinculados a processos de uma solução de Parceiro (Store): grava um relatório por processo, revisando eventos server-side e Atividades de Serviço. Não avalia BPM, diagrama BPMN, modelagem, etapas, transições, workflow ou desenho de processo. Exclusiva da persona Parceiro. |
+
 
 As skills de revisão classificam os achados por severidade e referenciam a regra correspondente nos arquivos de `context/`.
 

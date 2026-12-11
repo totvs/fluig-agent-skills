@@ -1319,10 +1319,12 @@ qualquer dataset intermediário quebra a cadeia inteira.
 ✅ dsPedidos → consulta a fonte (banco/serviço) diretamente
 ```
 
-> **Parceiro (Store):** a severidade de revisão para cadeias de dataset (ex.:
-> "3+ níveis → alerta de performance") é fonte de verdade de
-> [§ 24](partner-store-review-rules.md#24-datasets--estrutura-classificação-e-mapa-de-dependências), "Mapa de
-> Dependências" — não duplicada aqui.
+> **Parceiro (Store):** a severidade de revisão para cadeias de dataset (verificação
+> C19, 3 ou mais níveis) é fonte de verdade da tabela em
+> [Classificação de dataset server-side (review)](#classificação-de-dataset-server-side-review).
+> O delta exclusivo da Store (prefixo, `component.xml`, datasource interno, logs) fica em
+> [partner-store-review-rules.md § 24](partner-store-review-rules.md#24-datasets--estrutura-classificação-e-mapa-de-dependências)
+> — não duplicados aqui.
 
 ### Nomenclatura de Dataset
 
@@ -1331,9 +1333,101 @@ qualquer dataset intermediário quebra a cadeia inteira.
 | Identificador do dataset | Prefixo `ds` + nome descritivo | `dsClientes`, `dsProdutosRM`, `dsIntegracaoERP` |
 | Nome do arquivo (`datasets/`) | Mesmo identificador do dataset, com extensão `.js` | `dsClientes.js` |
 
+> **Parceiro (Store):** o nome do dataset segue `<PREFIXO_PARCEIRO>_<nome>`,
+> substituindo `ds` + descritor. A regra e os exemplos são fonte de verdade de
+> [partner-store-conventions.md § 6.2](partner-store-conventions.md#62-aplicação-por-tipo-de-artefato)
+> — não duplicados aqui.
+
 > Para o checklist completo de publicação de um dataset, ver
 > [fluig-scaffolding-dataset/SKILL.md](../skills/fluig-scaffolding-dataset/SKILL.md),
 > seção "Checklist de Validação".
+
+### Classificação de dataset server-side (review)
+
+Fonte de verdade das verificações **Core** de um dataset customizado (JavaScript
+no Rhino): valem para qualquer persona.
+
+> **Parceiro (Store):** as regras exclusivas da Store (prefixo de parceiro, local
+> e registro no `component.xml`, datasource interno da plataforma, logs e
+> versionamento) ficam em
+> [partner-store-review-rules.md § 24](partner-store-review-rules.md#24-datasets--estrutura-classificação-e-mapa-de-dependências).
+
+A coluna **Dono da regra** indica a seção que define o comportamento. Quando o
+dono é esta subseção, a regra é definida aqui e não se repete em outro arquivo.
+
+| ID | Verificação | Severidade | Dono da regra |
+|----|-------------|------------|---------------|
+| C01 | Registrar quais das 4 funções nomeadas existem (`createDataset`, `defineStructure`, `onSync`, `onMobileSync`) | Informativo | Esta subseção |
+| C02 | Classificar o dataset em Integração REST, Integração SOAP, Utilitário ou Lista/Consulta, para orientar a análise de risco | Informativo | Esta subseção |
+| C03 | `fields`, `constraints` ou `sortFields` lidos sem tratamento de `null` | Médio | [architecture.md § Dataset](architecture.md#dataset) |
+| C04 | Constraint de controle (`sqlLimit`, `sqlOffset`, `sqlOrderBy`) tratada como filtro de coluna. O zoom ou datatable recebe zero registros | Alto | [architecture.md § Dataset](architecture.md#dataset) |
+| C05 | Constraint com `fieldName` que não é coluna do dataset elimina registros | Alto | [architecture.md § Dataset](architecture.md#dataset) |
+| C06 | `likeSearch = true` ignorado e comparação só por igualdade. A busca do zoom só encontra o valor inteiro | Alto | [architecture.md § Dataset](architecture.md#dataset) |
+| C07 | Dataset avançado ignora `fields`, `constraints` e `sortFields`. O filtro e a ordenação enviados pelo consumidor não têm efeito | Baixo | [architecture.md § Dataset](architecture.md#dataset) ("Quem aplica o filtro") |
+| C08 | Query montada a partir de `fields[0]` ou `constraints[x].initialValue` recebidos externamente (proxy SQL aberto) | Crítico | Esta subseção |
+| C09 | Valor externo concatenado em SQL sem parametrização (injeção) | Crítico | Esta subseção |
+| C10 | `com.totvs.technology.*` instanciada diretamente com `new` | Crítico | Esta subseção |
+| C11 | Uso de `java.util.Base64`, `Thread.sleep` ou `importClass(java.lang.Thread)` | Crítico | Esta subseção |
+| C12 | `java.net.*` ou `java.io.*` para conexão externa. Preferir `fluigAPI.getAuthorizeClientService()` com o Cadastro de Serviços | Baixo | Esta subseção |
+| C13 | Consulta a dados de vários tenants sem filtro por empresa (vazamento multi-empresa) | Crítico | [backend-java-maven.md § Multi-Empresa](backend-java-maven.md#multi-empresa-securityservice) |
+| C14 | Mesmo caso de C13, quando não é possível determinar se a consulta filtra pela empresa | Médio · VERIFICAR MANUALMENTE | Esta subseção |
+| C15 | Dataset nativo consultado sem filtro pela PK ou por `companyId` | Baixo | [datasets-nativos.md § Performance](datasets-nativos.md#performance-filtrar-pela-chave-primária-pk-e-pela-empresa-companyid) |
+| C16 | `DatasetFactory.getDataset` em `for`, `while` ou `.forEach` sobre coleção fixa e pequena, definida no próprio código | Baixo | Esta subseção (ver Decisão de volume) |
+| C17 | `DatasetFactory.getDataset` em laço sobre coleção vinda de outro dataset, de serviço externo ou de `constraints` (padrão N+1) | Alto | Esta subseção (ver Decisão de volume) |
+| C18 | `DatasetFactory.getDataset` em laço com volume que não é possível determinar | Médio · VERIFICAR MANUALMENTE | Esta subseção (ver Decisão de volume) |
+| C19 | Cadeia de datasets com 3 ou mais níveis | Alto | [Anti-padrão "Dataset chamando Dataset"](#anti-padrão-dataset-chamando-dataset) |
+| C20 | Dataset consumido por 5 ou mais artefatos (gargalo potencial) | Informativo | Esta subseção |
+| C21 | Credencial literal no código (senha, token, `Bearer`, API key) | Crítico | Esta subseção |
+| C22 | Valor fixo que depende do ambiente do cliente (código de empresa, login de usuário, host, caminho absoluto) | Alto | [Sem valores fixos de ambiente](#sem-valores-fixos-de-ambiente) |
+| C23 | Serviço externo consumido por `http://` | Crítico | [URLs externas com SSL/TLS](#urls-externas-com-ssltls) |
+| C24 | Sintaxe ES6+ que o Rhino não garante (arrow function, `let`/`const`, template literal, classe). O dataset pode falhar em tempo de execução | Alto | [technologies.md › Runtime Rhino](technologies.md#runtime-rhino-sintaxe-rígida-não-é-es6) |
+| C25 | Valor vindo da API Java comparado com `===`, ou uso de `.replace`/`.split` sem `String(...)` | Médio | [technologies.md › Interoperabilidade com Java](technologies.md#interoperabilidade-com-java-rhino) |
+| C26 | Exceção que pode escapar sem retorno de dataset de erro (coluna ou linha `ERROR`) | Médio | [architecture.md § Dataset](architecture.md#dataset) |
+| C27 | Dataset que replica um dataset nativo. Indicar o nativo | Baixo | [datasets-nativos.md](datasets-nativos.md) |
+| C28 | Variável global sem uso (poluição de escopo) | Baixo | Esta subseção |
+
+#### Decisão de volume (N+1)
+
+`DatasetFactory.getDataset` dentro de laço não é proibido. A severidade depende do
+que o laço percorre:
+
+| O que o laço percorre | ID | Severidade |
+|-----------------------|----|------------|
+| Lista fixa e pequena, definida no próprio código | C16 | Baixo |
+| Resultado de outro dataset, de serviço externo ou de `constraints` (o volume depende dos dados) | C17 | Alto |
+| Não é possível determinar o volume | C18 | Médio, com "VERIFICAR MANUALMENTE" |
+
+Nos três casos, a recomendação é consultar **uma única vez**, fora do laço, com
+`constraints` que tragam todos os registros necessários, e indexar o resultado em
+memória. Não recomende apenas remover a consulta, nem consultar dataset de alto
+volume (`colleague`, `document`, `group`) sem `constraints`. Nenhum caso do N+1
+é Crítico.
+
+> **Parceiro (Store):** as recomendações de correção também devem respeitar
+> [§ 14](partner-store-review-rules.md#14-recomendações-de-correção-seguras).
+
+#### Mapa de Dependências
+
+Para um conjunto de datasets, mapear por dataset quem ele chama
+(`DatasetFactory.getDataset("nome")`) e quem o chama no escopo. Contar as
+chamadas de cada dataset, sem agrupá-las como "várias". O mapa alimenta C16 a
+C20.
+
+> **Parceiro (Store):** a volumetria aplicada no App Review está em
+> [§ 23](partner-store-review-rules.md#23-contagem-e-classificação-de-chamadas-síncronas-volumetria).
+
+#### O que não gera achado
+
+- `var`, `function` e igualdade `==`: são a sintaxe esperada no Rhino.
+- Stub de WebService criado por `ServiceManager` ou `serviceHelper.instantiate()`,
+  mesmo para classes `com.totvs.technology.*`.
+- SDK público: `DatasetBuilder`, `DatasetFactory`, `log`, `fluigAPI`,
+  `com.fluig.sdk.*` e `com.totvs.technology.foundation.common.*`.
+- `javax.naming.InitialContext` com datasource JDBC próprio, cadastrado para a
+  solução.
+- Variável global usada como cache (por exemplo, um `HashMap`).
+- Query montada internamente, sem valor recebido de fora.
+- Ausência de uma das 4 funções nomeadas (C01 só informa).
 
 ## Convenções de Form (formulário eletrônico)
 

@@ -45,6 +45,40 @@ veja [§ 6](partner-store-review-rules.md#6-componentxml) (`component.xml`) e
 [§ 6.1](partner-store-review-rules.md#61-pagesxml--estrutura-unicidade-e-coerência-da-hierarquia)
 (`pages.xml`). A imutabilidade do `<code>` após a publicação é convenção —
 [§ 4.5](partner-store-conventions.md#45-imutabilidade-do-code-do-componentxml).
+Os datasets que o componente carrega junto de si são descritos em
+[Datasets do componente](#datasets-do-componente-dependencyfilesdatasets).
+
+---
+
+## Datasets do componente (`dependencyFiles/datasets/`)
+
+Datasets server-side entregues junto do componente ficam no módulo **config** e são
+registrados no `component.xml`. O `component.xml` é a lista do que a plataforma
+implanta: o arquivo `.js` precisa existir no local abaixo e ter a `<dependency>`
+correspondente.
+
+| Item | Definição |
+|------|-----------|
+| Local | `{artifactId}-config/src/main/resources/dependencyFiles/datasets/<code>.js` |
+| Registro | Bloco `<dependencies>/<dependency>` no `component.xml` do módulo config |
+| Elementos | `<code>`, `<file>` (caminho relativo a partir de `dependencyFiles/`) e `<resourceType>dataset</resourceType>` |
+| Chave | `<code>` é igual ao nome do arquivo sem `.js` e carrega o prefixo de parceiro, conforme [§ 6.2](partner-store-conventions.md#62-aplicação-por-tipo-de-artefato) |
+| Implantação | Os datasets declarados são implantados na ativação do componente |
+
+```xml
+<dependencies>
+  <dependency>
+    <code><PREFIXO_PARCEIRO>_consulta_cliente</code>
+    <file>dependencyFiles/datasets/<PREFIXO_PARCEIRO>_consulta_cliente.js</file>
+    <resourceType>dataset</resourceType>
+  </dependency>
+</dependencies>
+```
+
+As regras de revisão e as severidades dos datasets estão em
+[conventions.md › Classificação de dataset server-side (review)](conventions.md#classificação-de-dataset-server-side-review)
+(Core) e, para o delta exclusivo da Store, em
+[§ 24](partner-store-review-rules.md#24-datasets--estrutura-classificação-e-mapa-de-dependências).
 
 ---
 
