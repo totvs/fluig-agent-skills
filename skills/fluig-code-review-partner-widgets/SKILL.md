@@ -133,8 +133,12 @@ exceções) vive na referência indicada.
 [fluig-review-performance](../fluig-review-performance/SKILL.md),
 [fluig-code-review](../fluig-code-review/SKILL.md),
 [fluig-review-accessibility](../fluig-review-accessibility/SKILL.md) e
-[fluig-best-practices](../fluig-best-practices/SKILL.md) (quando aplicável). Ao
-delegar:
+[fluig-best-practices](../fluig-best-practices/SKILL.md) (quando aplicável). Num
+**widget Angular** (há `src/main/static/angular.json` no módulo), a camada base do
+código Angular é delegada à [fluig-review-angular](../fluig-review-angular/SKILL.md),
+e não às skills acima, que avaliam `SuperWidget`/JS. O delta de
+[§ 27](../../context/partner-store-review-rules.md#27-integração-de-frameworks-front-end-angular--react--vue)
+é aplicado uma única vez, nesta skill. Ao delegar:
 
 - repasse a persona já classificada no Passo 0 — a skill base não a reclassifica;
 - colete os achados da skill base com `origem = base`; a skill base **não grava** o

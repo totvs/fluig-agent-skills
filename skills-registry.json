@@ -3,11 +3,11 @@
   "categories": {
     "geracao": {
       "name": "Geração",
-      "description": "Skills para gerar o esqueleto de artefatos de customização Fluig (widget, layout, form e dataset) seguindo as convenções oficiais"
+      "description": "Skills para gerar código novo: o esqueleto de artefatos de customização Fluig (widget, layout, form, dataset e widget Angular pelo CLI do Fluig) e funcionalidades novas numa widget Angular existente, seguindo as convenções oficiais"
     },
     "modernizacao": {
       "name": "Modernização",
-      "description": "Skills para modernizar customizações Fluig — migração para ES6+, performance, acessibilidade, segurança, dark mode, i18n e uso do Style Guide"
+      "description": "Skills para modernizar customizações Fluig — migração para ES6+, performance, acessibilidade, segurança, dark mode, i18n, uso do Style Guide e código de widgets Angular"
     },
     "revisao": {
       "name": "Revisão",
@@ -55,6 +55,26 @@
       "argument-hint": "nome e/ou propósito do dataset, campos e fontes/filtros (ex.: \"dataset de filiais com código, nome e UF, filtrando ativas\")",
       "category": "geracao",
       "path": "skills/fluig-scaffolding-dataset",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "fluig-scaffolding-angular",
+      "description": "Cria uma widget Angular do Fluig pelo CLI do Fluig com o plugin do Angular (@fluig/angular) — confere o CLI e o plugin, coleta código, descrição e versão da plataforma, executa o fluig widget create, ajusta os imports do bundle conforme a versão da plataforma e os metadados. NÃO monta a estrutura à mão, NÃO instala o CLI nem o plugin e NÃO implementa funcionalidades (isso é da fluig-develop-angular). Use somente quando o desenvolvedor pedir EXPRESSAMENTE uma widget Angular nova; pedido de widget sem menção a Angular vai para a fluig-scaffolding-widget (SuperWidget).",
+      "argument-hint": "código e descrição da widget Angular e a versão da plataforma Fluig (ex.: \"lista_pedidos, lista de pedidos do cliente, Fluig 3.0\")",
+      "category": "geracao",
+      "path": "skills/fluig-scaffolding-angular",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "fluig-develop-angular",
+      "description": "Implementa funcionalidades numa widget Angular (Angular 21 ou 22) que JÁ EXISTE no Fluig — página ou rota, componente, serviço, chamada a dataset ou API REST pública, formulário, textos com i18n e estados de carregando, vazio e erro — seguindo o padrão do projeto detectado (projeto gerado pelo fluig-angular-plugin ou widget Angular genérica), a versão instalada e a biblioteca de componentes que o projeto já usa (PO UI só onde já existe). NÃO cria a widget nem o esqueleto do projeto, NÃO muda a arquitetura sem pedido e NÃO revisa código existente. Use quando o desenvolvedor pedir para criar ou alterar uma funcionalidade dentro de uma widget Angular do Fluig.",
+      "argument-hint": "a funcionalidade a implementar (ex.: \"página de lista de colaboradores com busca\") e, se possível, o caminho da widget Angular",
+      "category": "geracao",
+      "path": "skills/fluig-develop-angular",
       "files": [
         "SKILL.md"
       ]
@@ -130,6 +150,16 @@
       ]
     },
     {
+      "name": "fluig-modernize-angular",
+      "description": "Moderniza código de uma widget Angular do Fluig (Angular 21 ou 22) para o padrão atual da versão instalada, um arquivo por vez — inject(), signals, limpeza de subscriptions, tela que atualiza em zoneless, track em listas, bindings de class/style, HttpClient no lugar de fetch, contexto pela DI no lugar de window['_app_*'], tipagem e builder — usando os schematics oficiais quando existem e preservando o comportamento. Em projeto gerado pelo fluig-angular-plugin, mudanças de arquitetura (standalone, signal inputs, control flow) só com pedido explícito. NÃO cria funcionalidade nova nem gera relatório de revisão. Use quando o desenvolvedor pedir para atualizar, migrar ou modernizar um arquivo ou trecho Angular de uma widget Fluig.",
+      "argument-hint": "o arquivo ou trecho Angular a modernizar e, se houver, o alvo da modernização (ex.: \"migrar este componente para signals\")",
+      "category": "modernizacao",
+      "path": "skills/fluig-modernize-angular",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "fluig-code-review",
       "description": "Revisa código frontend de customização Fluig (widgets com SuperWidget, Custom Elements, FreeMarker e CSS) e produz um relatório de achados classificados por severidade, cada um referenciando a regra correspondente dos arquivos de contexto. Use quando o desenvolvedor pedir revisão geral de qualidade de um trecho ou arquivo antes de merge, cobrindo ES6+, convenções de widget/Custom Element, i18n, segurança, CSS/Style Guide, acessibilidade e performance.",
       "argument-hint": "o código/arquivo frontend alvo da revisão (trecho ou arquivo selecionado), idealmente com o tipo de artefato",
@@ -182,11 +212,21 @@
       ]
     },
     {
+      "name": "fluig-review-angular",
+      "description": "Revisa uma widget Angular do Fluig (Angular 21 ou 22) sem alterar o código — integração com a plataforma (montagem, instâncias, contexto, rotas, i18n, HTTP, build), arquitetura e reatividade, segurança, performance, acessibilidade e testes — considerando a versão instalada e o perfil do projeto (gerado pelo fluig-angular-plugin ou genérico), e grava um relatório de achados por severidade, cada um ligado à regra do contexto. Vale para Consultor e Parceiro. NÃO reescreve o código nem cria funcionalidade. Use quando o desenvolvedor pedir revisão, auditoria ou checagem de boas práticas de uma widget, módulo ou arquivo Angular do Fluig antes de merge ou publicação.",
+      "argument-hint": "a widget, pasta ou arquivo Angular a revisar e, se houver, o foco (ex.: \"segurança\", \"pronto para a Store\")",
+      "category": "revisao",
+      "path": "skills/fluig-review-angular",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "fluig-code-review-partner-component",
       "description": "Revisa em modo somente leitura a ESTRUTURA do projeto Maven multi-módulo de uma solução de Parceiro destinada à Store do TOTVS Fluig — POM raiz, módulos e ordenação, empacotamento EAR, dependências Maven, descritores (component.xml, pages.xml, jboss-web.xml, web.xml), campos estruturais do application.info, prefixo de parceiro, Versionamento Semântico entre descritores e provisionamento. NÃO revisa o código-fonte dos módulos. Exclusiva da persona Parceiro (Store). Grava pre-review-component-AAAA-MM-DD.md. Use antes do App Review/submissão à Store para auditar a montagem do projeto.",
       "argument-hint": "o caminho raiz do componente Maven (pasta que contém o POM raiz com <packaging>pom</packaging>)",
       "category": "parceiros",
-      "path": "skills/fluig-code-review-partner-component",     
+      "path": "skills/fluig-code-review-partner-component",
       "files": [
         "SKILL.md"
       ]

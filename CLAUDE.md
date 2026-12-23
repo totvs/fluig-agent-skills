@@ -58,8 +58,13 @@ a persona) e podem aparecer num projeto Maven de Consultor.
 - `context/backend-java-maven.md` — backend Java e projeto Maven multi-módulo
   (EAR, dependências, JNDI, DAO, persistência, REST, i18n Java); genérico para
   qualquer persona.
+- `context/frontend-angular.md` — widgets Angular 21/22: detecção de versão e
+  perfil (projeto do `fluig-angular-plugin` ou genérico), integração com o Fluig,
+  arquitetura, segurança, performance, testes, modernização e anti-padrões;
+  genérico para qualquer persona.
 - `context/platform-constitution.md` — as 3 regras técnicas base (i18n em `.js`,
-  REST via `fetch`, sintaxe do `SuperWidget.extend`), válidas para toda persona.
+  REST via `fetch`, sintaxe do `SuperWidget.extend`), válidas para toda persona,
+  com a exceção para bundles de framework (Angular).
 - `context/persona-routing.md` — cascata de classificação Parceiro × Consultor.
 - `context/partner-store-architecture.md`, `context/partner-store-conventions.md`,
   `context/partner-store-review-rules.md`, `context/partner-form-review-rules.md`,
@@ -72,13 +77,16 @@ a persona) e podem aparecer num projeto Maven de Consultor.
 Selecione a skill pela `description` no frontmatter do `SKILL.md`. Quando a skill
 recebe um argumento, ele é descrito em `argument-hint`.
 
-- **Geração (4):** `fluig-scaffolding-widget`, `fluig-scaffolding-layout`, `fluig-scaffolding-form`,
-  `fluig-scaffolding-dataset`.
-- **Modernização (7):** `fluig-migrate-jquery-es6`, `fluig-optimize-performance`,
+- **Geração (6):** `fluig-scaffolding-widget`, `fluig-scaffolding-layout`, `fluig-scaffolding-form`,
+  `fluig-scaffolding-dataset`, `fluig-scaffolding-angular` (cria a widget Angular pelo
+  CLI do Fluig), `fluig-develop-angular` (funcionalidades numa widget Angular que já
+  existe; não cria o esqueleto).
+- **Modernização (8):** `fluig-migrate-jquery-es6`, `fluig-optimize-performance`,
   `fluig-improve-accessibility`, `fluig-validate-security`, `fluig-dark-mode`,
-  `fluig-internationalization`, `fluig-style-guide-helpers`.
-- **Revisão (12):** `fluig-code-review`, `fluig-review-performance`, `fluig-review-security`,
-  `fluig-review-accessibility`, `fluig-best-practices`, `fluig-code-review-partner-component`,
+  `fluig-internationalization`, `fluig-style-guide-helpers`, `fluig-modernize-angular`.
+- **Revisão (13):** `fluig-code-review`, `fluig-review-performance`, `fluig-review-security`,
+  `fluig-review-accessibility`, `fluig-best-practices`, `fluig-review-angular`,
+  `fluig-code-review-partner-component`,
   `fluig-code-review-partner-widgets`, `fluig-code-review-partner-layout`,
   `fluig-code-review-partner-form`, `fluig-code-review-partner-rest`,
   `fluig-code-review-partner-datasets`, `fluig-code-review-partner-process`
@@ -86,7 +94,7 @@ recebe um argumento, ele é descrito em `argument-hint`.
 
 ### Exemplos (`examples/`)
 
-`widget/`, `layout/`, `form/`, `dataset/`, `activation/`, `component/`, `wizard/`
+`widget/`, `layout/`, `form/`, `dataset/`, `angular/`, `activation/`, `component/`, `wizard/`
 — trechos mínimos que refletem as APIs e convenções descritas em `context/`.
 
 ## Fluxo recomendado
