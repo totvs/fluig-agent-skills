@@ -51,6 +51,7 @@ fluig-agent-skills/
 │   ├── processo-bpm.md               # processos BPM, formulários e ciclo de vida de workflow
 │   ├── writing-style-guide.md        # estilo de escrita para a documentação do pacote
 │   ├── backend-java-maven.md         # backend Java e projeto Maven multi-módulo — genérico para qualquer persona
+│   ├── frontend-angular.md           # widgets Angular 21/22 — genérico para qualquer persona
 │   ├── platform-constitution.md      # as 3 regras técnicas base, válidas para toda persona
 │   ├── persona-routing.md            # cascata de classificação Parceiro × Consultor
 │   ├── partner-store-architecture.md       # arquitetura/provisionamento exclusivo de Parceiro (Store)
@@ -64,6 +65,7 @@ fluig-agent-skills/
 │   └── <nome>/SKILL.md               # cada skill é um diretório com um SKILL.md
 ├── examples/                         # referências concretas mínimas — "como se parece"
 │   ├── activation/
+│   ├── angular/
 │   ├── component/
 │   ├── dataset/
 │   ├── form/
@@ -125,7 +127,7 @@ seu-projeto/
     ├── copilot-instructions.md # instrução para o copilot 
     ├── skills/                 # copie o skills/ deste pacote
     │   └── <nome>/SKILL.md
-    ├── context/                # copie o context/ deste pacote (os 18 .md + references/)
+    ├── context/                # copie o context/ deste pacote (os 19 .md + references/)
     │   ├── architecture.md
     │   ├── technologies.md
     │   ├── conventions.md
@@ -133,6 +135,7 @@ seu-projeto/
     │   ├── style-guide.md
     │   ├── ...                  # business-components, datasets-nativos, processo-bpm,
     │   │                        # writing-style-guide, backend-java-maven,
+    │   │                        # frontend-angular,
     │   │                        # platform-constitution, persona-routing,
     │   │                        # partner-form-review-rules, partner-rest-review-rules,
     │   │                        # partner-process-review-rules
@@ -143,6 +146,7 @@ seu-projeto/
         ├── layout/
         ├── form/
         ├── dataset/
+        ├── angular/
         ├── activation/
         ├── component/
         └── wizard/
@@ -182,15 +186,16 @@ Com essa disposição os links relativos das skills resolvem corretamente:
 | `context/business-components.md` | Componentes de Negócio nativos do Fluig a reusar em vez de recriar. |
 | `context/datasets-nativos.md` | Datasets nativos do Fluig disponíveis para reuso. |
 | `context/backend-java-maven.md` | Backend Java e projeto Maven multi-módulo (empacotamento EAR, dependências/plugins Maven, Nexus, JNDI, `ServiceLocator`, DAO, persistência, multi-tenant, respostas REST e i18n na camada Java). Genérico para qualquer persona. |
-| `context/platform-constitution.md` | As 3 regras técnicas base válidas para toda persona: i18n em `.js`, chamadas REST via `fetch`, sintaxe do `SuperWidget.extend`. |
+| `context/frontend-angular.md` | Widgets Angular 21 e 22: detecção de versão e perfil do projeto (gerado pelo `fluig-angular-plugin` ou genérico), integração com o Fluig (instâncias, contexto, rotas, i18n, HTTP, build), arquitetura, segurança, performance, acessibilidade, testes, modernização e anti-padrões. Genérico para qualquer persona. |
+| `context/platform-constitution.md` | As 3 regras técnicas base válidas para toda persona: i18n em `.js`, chamadas REST via `fetch`, sintaxe do `SuperWidget.extend`, com a exceção para bundles de framework (Angular). |
 | `context/persona-routing.md` | A cascata de classificação da persona do desenvolvedor (Parceiro × Consultor). |
 | `context/partner-store-architecture.md`, `context/partner-store-conventions.md`, `context/partner-store-review-rules.md`, `context/partner-form-review-rules.md`, `context/partner-rest-review-rules.md`, `context/partner-process-review-rules.md` | Camada exclusiva da persona Parceiro (Store): arquitetura e provisionamento do módulo de configuração, convenções e prefixo de parceiro, regras de App Review e políticas de pré-review de formulários, REST e código de processo. |
 
 ## Skills disponíveis
 
-23 skills agrupadas por intenção (4 geração, 7 modernização, 12 revisão). Cada uma vive em `skills/<nome>/SKILL.md` e é selecionada pela sua `description`.
+27 skills agrupadas por intenção (6 geração, 8 modernização, 13 revisão). Cada uma vive em `skills/<nome>/SKILL.md` e é selecionada pela sua `description`.
 
-### Geração (scaffolding) — "criar do zero"
+### Geração — "criar código novo"
 
 | Skill | O que faz |
 |-------|-----------|
@@ -198,6 +203,8 @@ Com essa disposição os links relativos das skills resolvem corretamente:
 | `fluig-scaffolding-layout` | Gera o esqueleto de um Layout WCM com declaração de slots/regiões. |
 | `fluig-scaffolding-form` | Gera o esqueleto de um Form (campos, view e eventos). |
 | `fluig-scaffolding-dataset` | Gera o esqueleto de um Dataset via API pública de Dataset. |
+| `fluig-scaffolding-angular` | Cria uma widget Angular pelo CLI do Fluig (`fluig widget create --type angular`), com os imports do bundle conforme a versão da plataforma. Só quando o pedido menciona Angular. |
+| `fluig-develop-angular` | Implementa funcionalidades (páginas, componentes, serviços, dados, formulários, i18n) numa widget Angular 21/22 que já existe, no padrão do projeto e da versão detectados. Não cria a widget. |
 
 ### Modernização — "melhorar o que existe"
 
@@ -210,6 +217,7 @@ Com essa disposição os links relativos das skills resolvem corretamente:
 | `fluig-dark-mode` | Adapta estilos ao modo escuro com variáveis CSS de tema. |
 | `fluig-internationalization` | Aplica i18n, externalizando texto visível. |
 | `fluig-style-guide-helpers` | Substitui CSS customizado por helpers do Style Guide. |
+| `fluig-modernize-angular` | Moderniza código de uma widget Angular para o padrão atual da versão instalada, um arquivo por vez, com os schematics oficiais e sem mudar a arquitetura de projetos do plugin sem pedido. |
 
 ### Revisão — "avaliar antes do merge"
 
@@ -220,6 +228,7 @@ Com essa disposição os links relativos das skills resolvem corretamente:
 | `fluig-review-security` | Revisão de segurança conforme OWASP Top 10. |
 | `fluig-review-accessibility` | Revisão de acessibilidade alinhada às WCAG. |
 | `fluig-best-practices` | Revisão de **manutenibilidade/arquitetura** (modularização, responsabilidade única, nomenclatura, organização, reuso) — não cobre segurança/performance/acessibilidade. |
+| `fluig-review-angular` | Revisão de uma widget **Angular 21/22** (integração com o Fluig, arquitetura, reatividade, segurança, performance, acessibilidade e testes), considerando a versão e o perfil do projeto. Vale para Consultor e Parceiro. |
 | `fluig-code-review-partner-component` | Pré-review da **estrutura** do projeto Maven de uma solução de Parceiro para a Store (POMs, EAR, `component.xml`, `pages.xml`, versionamento, prefixo). Exclusiva da persona Parceiro. |
 | `fluig-code-review-partner-widgets` | Pré-review dos **widgets** de uma solução de Parceiro para a Store (`application.info` da Store, JS/FTL/CSS, segurança e performance frontend, ícones, Componentes de Negócio). Exclusiva da persona Parceiro. |
 | `fluig-code-review-partner-layout` | Pré-review dos **layouts WCM** de uma solução de Parceiro para a Store (`application.info`, `layout.ftl`, slots, CSS, i18n e descritores web), com inventário de escopo e Tracker de Cobertura. Exclusiva da persona Parceiro. |
@@ -236,6 +245,7 @@ As skills de revisão classificam os achados por severidade e referenciam a regr
 `examples/` contém referências mínimas por tipo de artefato. Cada exemplo é um trecho de código curto que reflete as APIs e convenções descritas em `context/`.
 
 - **Com skill de geração (scaffolding) hoje:** `widget/`, `layout/`, `form/`, `dataset/` — os quatro artefatos cobertos pelas skills `fluig-scaffolding-*`.
+- **Widgets Angular:** `angular/` — trechos usados pelas skills `fluig-develop-angular`, `fluig-modernize-angular` e `fluig-review-angular` (serviço de dados, página no padrão do `fluig-angular-plugin`, componente standalone e contexto da plataforma).
 - **Referência de contexto (sem skill de geração própria ainda):** `activation/`, `component/` e `wizard/` — artefatos da camada de **Parceiro (Store)** que existem como exemplo/fonte de verdade, mas cuja skill de *geração* dedicada **ainda será criada** (roadmap). Enquanto isso, use o exemplo como molde e o `context/` como regra.
 
 ## Feedback da comunidade

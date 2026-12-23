@@ -47,6 +47,10 @@ Produzir, com responsabilidade única, o **esqueleto de um Widget WCM** do Fluig
 - Quando o desenvolvedor fornece um nome/propósito e quer um ponto de partida correto (view + JS) seguindo as convenções oficiais.
 - Quando é preciso garantir, desde o início, `fluig-style-guide` na raiz, uso correto de `instanceId` e bindings declarativos.
 
+**Quando NÃO usar:** quando o desenvolvedor pede **expressamente** uma widget
+Angular (use `fluig-scaffolding-angular`) ou quando a widget já tem
+`src/main/static/angular.json` (use `fluig-develop-angular`).
+
 ## Entradas Esperadas
 
 | Entrada | Descrição | Obrigatória |

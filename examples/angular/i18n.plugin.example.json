@@ -1,0 +1,9 @@
+{
+  "colleagues": {
+    "title": "Colaboradores",
+    "loading": "Carregando colaboradores...",
+    "empty": "Nenhum colaborador encontrado.",
+    "loadError": "Não foi possível carregar os colaboradores.",
+    "retry": "Tentar novamente"
+  }
+}

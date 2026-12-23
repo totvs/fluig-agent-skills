@@ -57,6 +57,18 @@ consome ao customizar a interface:
   API JavaScript pública `FLUIGC`. Detalhes de componentes, grid, ícones e
   variáveis CSS estão em [style-guide.md](style-guide.md) (não duplicar aqui).
 
+### Frameworks front-end (Angular + PO UI)
+
+Uma widget também pode ter o frontend escrito em **Angular** (TypeScript),
+compilado num bundle e carregado pelo `view.ftl`. O pacote cobre o **Angular 21 e
+22**, com o **PO UI** (`@po-ui/ng-components`, design system da TOTVS para Angular)
+na mesma major do Angular. Projetos gerados pelo **`fluig-angular-plugin`** (plugin
+do Fluig Studio CLI) têm um padrão próprio, que é a referência. As versões
+exigidas de Node e TypeScript, a detecção do perfil do projeto e todas as regras
+estão em [frontend-angular.md](frontend-angular.md). As regras 1 e 3 da
+[constituição](platform-constitution.md) não se aplicam ao código Angular, e a
+regra 2 é atendida pelo `HttpClient`.
+
 ### Integrações HTTP no client-side
 
 Ao consumir APIs REST e Datasets no navegador, a regra é **única** para qualquer
@@ -259,6 +271,8 @@ documentação oficial do Fluig.
 | Mustache | 4.2.0 | Templating client-side **suportado**, já carregado pela plataforma (uso legítimo, não legado) |
 | Fluig Style Guide (`@fluig/lib-styleguide`) | 2.0.0 | Design system e API `FLUIGC` |
 | FreeMarker (`.ftl`) | — | View server-side e i18n |
+| Angular | 21 e 22 | Frontend de widget compilado em bundle — ver [frontend-angular.md](frontend-angular.md) |
+| PO UI (`@po-ui/ng-components`) | Mesma major do Angular (21.x / 22.x) | Design system TOTVS para widgets Angular |
 | JavaScript server-side (motor Mozilla Rhino) | ECMAScript 5 (ES6+ parcial) | Scripting de datasets; permite interop com Java |
 
 ## Referências Cruzadas

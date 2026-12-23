@@ -650,22 +650,37 @@ executam em contextos distintos — respeitar o contexto ao mover/gerar código.
 
 ## 27. Integração de Frameworks Front-End (Angular / React / Vue)
 
-Aplicável APENAS a widgets/layouts que embarcam framework moderno. Base: padrão
-oficial documentado pela TOTVS (Angular + PO UI no Fluig).
+Aplicável APENAS a widgets/layouts que embarcam framework moderno.
 
-| Verificação | Regra |
-|-------------|-------|
-| Empacotamento | Bundles JS/CSS DEVEM ser declarados no `application.info` (não via `<script src>` direto no FTL). Exceção: layouts que seguem o padrão oficial de framework → alerta, não violação |
-| Ponto de montagem | `<app-root>` (ou equivalente) no FTL → OK |
-| Variáveis de contexto | Passar via `window['_app_*']` no FTL (`_app_route`, `_app_page_code`, `_app_tenant`) — padrão oficial e recomendado |
-| Base href | `<base href>` fixo no FTL → violação; usar `APP_BASE_HREF` dinâmico lido de `window['_app_*']` |
-| Subpáginas | "Habilitar subpáginas" na página Fluig DEVE estar desabilitado para apps com roteamento próprio (senão causa 404 nas rotas) |
-| Build | Integrar o build ao ciclo Maven (`frontend-maven-plugin`); `outputPath` aponta para `resources/` da widget |
-| Bundles | Minificados em produção; sem *source maps* (`.map`); polyfills/`zone.js` não duplicados; tamanho total elevado (> 2 MB) → alerta de performance |
-| Lazy Load | Boa prática para apps com múltiplas rotas; ausência em app grande (> 5 rotas) → alerta |
-| i18n | Via biblioteca do framework + idioma ativo da plataforma (`WCMAPI.locale`) consumido por serviço dedicado |
-| Segurança | Tokens/`environment.ts` sensíveis, JWT hardcoded → Crítica; acesso direto a `WCMAPI.*` no código do framework → alerta (encapsular em serviço); CDN externo → violação |
-| `index.html` do framework em produção | Violação — em produção o carregamento é via `view.ftl` |
+> **Fonte de verdade (Angular).** As regras de integração de uma widget Angular
+> com o Fluig valem para **qualquer persona** e estão em
+> [frontend-angular.md](frontend-angular.md): detecção de versão e perfil,
+> montagem e instâncias, contexto da plataforma, roteamento, i18n, HTTP, build,
+> segurança e anti-padrões. O padrão de referência é o dos projetos gerados pelo
+> `fluig-angular-plugin` (contexto pelos **atributos da tag** + DI). O
+> `window['_app_*']` é tratado como **legado** no pacote
+> ([frontend-angular.md § 4.2](frontend-angular.md#42-contexto-da-plataforma)), mas a
+> classificação dele pela Store ainda depende de validação com o App Review (ver a
+> tabela abaixo).
+> Esta seção registra só **como a Store classifica** esses pontos no pré-review.
+
+| Verificação | Classificação no pré-review da Store |
+|-------------|--------------------------------------|
+| Bundles JS/CSS fora do `application.info` (`<script src>` direto no FTL) | Violação. Exceções → alerta: layouts que seguem o padrão oficial de framework (ver [§ 11](#11-exceções-anti-falso-positivo--widgets)) e widget Angular para Fluig anterior à 3.0, em que os entrypoints ficam no `view.ftl` ([frontend-angular.md § 4.9](frontend-angular.md#49-criação-pelo-cli-do-fluig-plugin), pendente de validação) |
+| Recurso de CDN externo | Violação ([§ 5](#5-cdn-externo)) |
+| Token, JWT ou segredo no bundle ou em `environment.ts` | Crítica ([§ 2](#2-credenciais-e-tokens-expostos)) |
+| `index.html` do framework em produção | Violação: em produção o carregamento é via `view.ftl` |
+| `<base href>` fixo no FTL | Violação |
+| "Habilitar subpáginas" ligado em app com roteamento próprio | Violação (causa 404 nas rotas) |
+| *Source maps* (`.map`), `node_modules/` ou `.angular/` no entregável | Violação ([§ 20](#20-dependências-de-produção-enxutas)) |
+| Build do frontend fora do ciclo Maven/EAR | Violação ([§ 7](#7-modelo-de-distribuição-ear), [§ 28](#28-java-build-e-empacotamento--exigências-da-store)) |
+| Bundle total acima de 2 MB | Alerta de performance |
+| App com mais de 5 rotas sem lazy loading | Alerta |
+| Acesso direto a `WCMAPI.*` espalhado no código do framework | Alerta (encapsular em serviço) |
+| Polyfills ou `zone.js` carregados mais de uma vez na mesma página | Alerta de performance |
+| Idioma da widget desligado do idioma ativo da plataforma (texto fixo ou `locale` da plataforma ignorado) | Alerta |
+| `window['_app_*']` em código novo | Sem classificação própria da Store: vale só o achado base de [frontend-angular.md § 13](frontend-angular.md#13-anti-padrões-e-severidade) (quebra com várias instâncias). **Pendência:** a versão anterior desta seção tratava esse padrão como oficial e recomendado. A mudança precisa ser validada com o App Review antes de virar alerta da Store |
+| Valores de ambiente fixos no código (URL de servidor, tenant, código de página) | Violação ([§ 16](#16-valores-fixos-de-ambiente-hardcode-proibido)) |
 
 ---
 

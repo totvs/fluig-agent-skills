@@ -55,15 +55,18 @@ Consultor.
 - O corpo do `SKILL.md` traz as seções de execução: objetivo, quando usar,
   entradas esperadas, regras aplicáveis, saída esperada e exemplo de uso.
 
-Skills disponíveis (23), agrupadas por intenção:
+Skills disponíveis (27), agrupadas por intenção:
 
-- **Geração (4):** `fluig-scaffolding-widget`, `fluig-scaffolding-layout`, `fluig-scaffolding-form`,
-  `fluig-scaffolding-dataset`.
-- **Modernização (7):** `fluig-migrate-jquery-es6`, `fluig-optimize-performance`,
+- **Geração (6):** `fluig-scaffolding-widget`, `fluig-scaffolding-layout`, `fluig-scaffolding-form`,
+  `fluig-scaffolding-dataset`, `fluig-scaffolding-angular` (cria a widget Angular
+  pelo CLI do Fluig), `fluig-develop-angular` (implementa funcionalidades numa
+  widget Angular que já existe; não cria o esqueleto).
+- **Modernização (8):** `fluig-migrate-jquery-es6`, `fluig-optimize-performance`,
   `fluig-improve-accessibility`, `fluig-validate-security`, `fluig-dark-mode`,
-  `fluig-internationalization`, `fluig-style-guide-helpers`.
-- **Revisão (12):** `fluig-code-review`, `fluig-review-performance`, `fluig-review-security`,
-  `fluig-review-accessibility`, `fluig-best-practices`, `fluig-code-review-partner-component`,
+  `fluig-internationalization`, `fluig-style-guide-helpers`, `fluig-modernize-angular`.
+- **Revisão (13):** `fluig-code-review`, `fluig-review-performance`, `fluig-review-security`,
+  `fluig-review-accessibility`, `fluig-best-practices`, `fluig-review-angular`,
+  `fluig-code-review-partner-component`,
   `fluig-code-review-partner-widgets`, `fluig-code-review-partner-layout`,
   `fluig-code-review-partner-form`, `fluig-code-review-partner-rest`,
   `fluig-code-review-partner-datasets`, `fluig-code-review-partner-process`
@@ -87,8 +90,10 @@ Skills disponíveis (23), agrupadas por intenção:
   - `context/business-components.md` — Componentes de Negócio nativos a reusar.
   - `context/datasets-nativos.md` — datasets nativos do Fluig a reusar.
   - `context/backend-java-maven.md` — backend Java e projeto Maven multi-módulo (EAR, dependências, JNDI, DAO, persistência, REST, i18n Java); genérico para qualquer persona.
+  - `context/frontend-angular.md` — widgets Angular 21/22: detecção de versão e perfil (projeto do `fluig-angular-plugin` ou genérico), integração com o Fluig, arquitetura, segurança, performance, testes, modernização e anti-padrões; genérico para qualquer persona.
   - `context/platform-constitution.md` — as 3 regras técnicas base, válidas para
-    toda persona (i18n em `.js`, REST via `fetch`, sintaxe do `SuperWidget.extend`).
+    toda persona (i18n em `.js`, REST via `fetch`, sintaxe do `SuperWidget.extend`),
+    com a exceção para bundles de framework (Angular).
   - `context/persona-routing.md` — cascata de classificação Parceiro × Consultor.
   - `context/partner-store-architecture.md`, `context/partner-store-conventions.md`,
     `context/partner-store-review-rules.md`, `context/partner-form-review-rules.md`,
@@ -99,11 +104,14 @@ Skills disponíveis (23), agrupadas por intenção:
 ## Fluxo de uso para um agente
 
 1. **Entenda a tarefa** do desenvolvedor (criar, modernizar ou revisar) e o tipo
-   de artefato envolvido. A **geração (scaffolding)** cobre hoje **4 artefatos**
-   (widget, layout, form, dataset); outros artefatos de Parceiro (ex.: component,
+   de artefato envolvido. A **geração (scaffolding)** cobre hoje **5 artefatos**
+   (widget, layout, form, dataset e widget Angular); outros artefatos de Parceiro (ex.: component,
    wizard, activation) existem como **referência** em `context/`/`examples/`, mas a
    skill de *geração* dedicada ainda será
-   criada — não prometa gerar o que não tem skill.
+   criada — não prometa gerar o que não tem skill. Para widgets **Angular**, a
+   `fluig-scaffolding-angular` cria a widget pelo CLI do Fluig (só quando o pedido
+   menciona Angular expressamente) e a `fluig-develop-angular` implementa
+   funcionalidades numa widget que já existe.
 2. **Selecione a skill** lendo as `description` em `skills/*/SKILL.md` e escolha
    a que corresponde à tarefa.
 3. **Leia o `SKILL.md`** completo: siga as regras e forneça o `argument-hint`

@@ -166,6 +166,7 @@ regra em uma skill, verifique se ela já existe em:
 | `context/business-components.md` | Componentes de Negócio nativos a reusar. |
 | `context/datasets-nativos.md` | Datasets nativos do Fluig a reusar. |
 | `context/backend-java-maven.md` | Backend Java e projeto Maven multi-módulo (EAR, dependências/plugins, Nexus, JNDI, DAO, persistência, REST, i18n Java). Genérico para qualquer persona. |
+| `context/frontend-angular.md` | Widgets Angular 21/22: detecção de versão e perfil, integração com o Fluig, arquitetura, segurança, performance, testes, modernização e anti-padrões. Genérico para qualquer persona. |
 | `context/processo-bpm.md` | Processos BPM, formulários e ciclo de vida de workflow. |
 | `context/writing-style-guide.md` | Estilo de escrita para documentação do pacote. |
 | `context/platform-constitution.md` | As 3 regras técnicas base válidas para toda persona. |

@@ -18,6 +18,20 @@
 Quando uma skill, um exemplo ou um pedido do desenvolvedor conflitar com estas
 três regras, **a constituição prevalece**.
 
+### Exceção: bundles de framework (Angular)
+
+O código-fonte de uma aplicação Angular (TypeScript compilado num bundle pelo
+build) **não** é um `.js` escrito à mão para o FreeMarker nem um
+`SuperWidget.extend({})`. Para ele:
+
+| Regra | Como se aplica ao código Angular |
+|-------|----------------------------------|
+| 1. i18n via FreeMarker em `.js` | **Não se aplica.** O texto visível segue o mecanismo de i18n que o projeto **já usa** (ex.: Transloco no template do `fluig-angular-plugin`, ou ngx-translate, ou um mecanismo próprio), com o idioma vindo do Fluig. Trocar ou acrescentar outro mecanismo só com pedido explícito ([frontend-angular.md § 2.6](frontend-angular.md#26-mecanismo-de-i18n-do-projeto)). Os `.ftl` e `.properties` da widget continuam com a sintaxe FreeMarker. |
+| 2. HTTP = `fetch()` assíncrono | **Atendida pelo `HttpClient`** do Angular (assíncrono, com tratamento de erro). `fetch`/XHR direto não é usado. A parte de segurança continua obrigatória: credencial de terceiro **nunca** no cliente, sempre pelo Cadastro de Serviços no server-side. |
+| 3. Sintaxe do `SuperWidget.extend({})` | **Não se aplica** ao código Angular. Vale só para um eventual `.js` de widget escrito com `SuperWidget`. |
+
+O detalhe está em [frontend-angular.md](frontend-angular.md) (§ 4.4 e § 4.5).
+
 ## 1. Internacionalização em arquivos `.js`
 
 - Todo texto visível em widgets e layouts vem de i18n, resolvido server-side pelo
@@ -71,5 +85,6 @@ três regras, **a constituição prevalece**.
 
 - Detalhe das regras: [conventions.md](conventions.md).
 - Tecnologias públicas (ES6+, FreeMarker, Rhino): [technologies.md](technologies.md).
+- Widgets Angular (exceção acima): [frontend-angular.md](frontend-angular.md).
 - Classificação da persona antes de gerar, modernizar ou revisar:
   [persona-routing.md](persona-routing.md).
